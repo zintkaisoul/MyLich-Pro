@@ -1,5 +1,5 @@
 // Bump VERSION for every release. Cache names scoped to this PWA (not MyPDF).
-const VERSION='2.0.2';
+const VERSION='2.0.3';
 const PREFIX='mylich-pro-'+encodeURIComponent(self.registration.scope)+'-';
 const CACHE=PREFIX+VERSION;
 const ASSETS=['./','./index.html','./manifest.webmanifest','./css/style.css','./css/interface.css','./assets/daily-notes.webp','./js/daily-note.js','./js/app.js','./js/lunar-engine.js','./js/departure.js','./js/holidays.js','./js/good-days.js','./js/good-days-view.js','./js/personal-events.js','./js/personal-storage.js','./js/personal-view.js','./js/birth-profile.js','./js/profile-store.js','./js/profile-view.js','./js/tuvi-engine.js','./js/tuvi-view.js','./libs/lasotuvi/star-data.js','./libs/lasotuvi/LICENSE','./libs/vnlunar/index.js','./libs/vnlunar/core.js','./libs/vnlunar/constants.js','./libs/vnlunar/calendar.js','./libs/vnlunar/almanac.js','./libs/vnlunar/astrology.js','./libs/vnlunar/direction.js','./libs/vnlunar/types.js','./libs/vnlunar/LICENSE','./icons/icon-180.png','./icons/icon-192.png','./icons/icon-512.png','./icons/icon-maskable-512.png'];

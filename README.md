@@ -1,4 +1,4 @@
-# MyLịch Pro – Zero Cost V2.0.2 (Lời hay mỗi ngày)
+# MyLịch Pro – Zero Cost V2.0.3 (Lịch ngày nền tranh)
 Lịch vạn niên Việt Nam, một PWA độc lập với MyPDF Pro. Biết tuốt × ChatGPT.
 
 ## Chức năng
@@ -10,11 +10,17 @@ Lịch vạn niên Việt Nam, một PWA độc lập với MyPDF Pro. Biết tu
 - Sáng/tối/theo hệ thống, PWA, offline sau lần tải và kích hoạt service worker thành công.
 - Tất cả thư viện, biểu tượng, CSS, JavaScript nằm cùng dự án. Không backend, API, quảng cáo, analytics, tài khoản, CDN hoặc font tải mạng.
 
+## V2.0.3 – Đưa tranh vào tờ lịch ngày
+- Đưa 9 tranh minh họa có sẵn từ V2.0.2 vào **nền tờ lịch ngày lớn**, thay cho nền xanh mặc định, theo yêu cầu thay vị trí minh họa. Tranh chọn theo ngày đang xem, không kéo méo hình; có lớp chuyển màu sáng/tối bảo vệ độ tương phản. Ngày dương ở bên trái, phần tranh chính ở bên phải; ngày âm, tháng/năm âm lịch, hoàng/hắc đạo nằm trong dải bán trong suốt riêng. Điều hướng ngày và thông tin tiết khí, 12 thần/nạp âm giữ nguyên.
+- Thẻ **Lời hay mỗi ngày** bên dưới chỉ chứa chữ và nút **Đổi**, không lặp lại ảnh nhỏ khi tờ lịch đang có nền tranh. Chạm Đổi thay cả câu và tranh, vẫn giữ ngày đang xem. Khi tắt nền tranh, giao diện V2.0.2 cũ trở lại và thẻ câu nói có ảnh nhỏ như cũ.
+- Tùy chọn riêng **Nền tranh lịch ngày** và **Lời hay mỗi ngày** tại Thêm → Cài đặt. Mặc định bật nền tranh; tùy chọn ẩn câu nói cũ được giữ khi nâng cấp. Hai tùy chọn độc lập, lưu cục bộ theo scope. Nếu tắt lời hay nhưng bật nền tranh, tranh vẫn thay theo ngày. Không tạo một ảnh cho từng ngày hoặc dùng API.
+- Tăng độ phân giải sheet WebP gốc lên 1050×1050 (mỗi ô 350×350, khoảng 257 KiB tổng cộng), dùng chung một tệp cho cả 9 tranh để hình nền lớn nét hơn. Vẫn chọn từng ô bằng CSS, cache offline toàn bộ ảnh. Thuật toán lịch/Tử Vi, dữ liệu, 160 câu và chức năng còn lại không thay đổi.
+
 ## V2.0.2 – Lời hay mỗi ngày
 - Thêm thẻ nhỏ ngay dưới tờ lịch ngày: **Lời hay mỗi ngày**, gồm 160 câu đã biên soạn (80 câu dân gian quen thuộc trong tiếng Việt và 80 câu nói vui nguyên bản của MyLịch, gồm cả vài câu vui dân IT), 9 minh họa màu nước tạo riêng cho ứng dụng. Không sao chép ảnh lịch mẫu hay gán tác giả nổi tiếng khi chưa xác minh.
 - Câu và tranh mặc định được chọn theo ngày dương đang xem, dùng thứ tự xáo trộn cố định. Cùng ngày sẽ có cùng nội dung khi mở lại, mỗi ngày kế tiếp có câu khác; chu kỳ mặc định 160 ngày không lặp câu. Bộ tranh xoay vòng qua 9 ảnh. Chạm **Đổi** để xem một câu/tranh khác ngay trong phiên; xem ngày khác rồi quay lại hoặc tải lại trang sẽ khôi phục nội dung mặc định theo ngày.
 - Tắt/bật **Lời hay mỗi ngày** tại **Thêm → Cài đặt** (desktop: Cài đặt). Mặc định bật; chỉ lưu tùy chọn hiển thị theo đúng scope app, không lưu nhật ký đọc/đổi câu, không tải thêm dữ liệu cá nhân. Tắt thẻ giữ bố cục V2.0.1.
-- Mã câu nói tại `js/daily-note.js`; ảnh `assets/daily-notes.webp` (768×768, 9 ô, khoảng 141 KiB), cache cả hai khi tải app lần đầu. Phần này không cần API, token, generator hoặc Internet khi chạy app. Không dùng câu nói để dự đoán vận hạn. Các thuật toán và chức năng V2.0/V2.0.1 giữ nguyên; đây không phải V2.1 luận giải.
+- Mã câu nói tại `js/daily-note.js`; ảnh `assets/daily-notes.webp` (ban đầu 768×768; V2.0.3 tăng lên 1050×1050, 9 ô), cache cả hai khi tải app lần đầu. Phần này không cần API, token, generator hoặc Internet khi chạy app. Không dùng câu nói để dự đoán vận hạn. Các thuật toán và chức năng V2.0/V2.0.1 giữ nguyên; đây không phải V2.1 luận giải.
 
 ## V2.0.1 – Giao diện mới, giữ nguyên chức năng V2.0
 - Bản cập nhật tập trung vào trải nghiệm sử dụng, không thêm tính năng luận giải hay thay đổi công thức lịch, hồ sơ bản mệnh, bộ máy an 109 sao, cấu trúc dữ liệu hay khóa lưu trữ. PWA vẫn có cùng URL, manifest ID, scope và biểu tượng.
@@ -102,12 +108,12 @@ Bảng ưu tiên của 5 nhóm đầu kế thừa `GOOD_CONSTRUCTIONS_FOR_ACTIVI
 
 Tam nương áp dụng các ngày âm 3, 7, 13, 18, 22, 27; Nguyệt kỵ áp dụng ngày 5, 14, 23. Quy ước này áp dụng cả tháng nhuận. Một số tài liệu và trường phái có cách khác nhau. Tham khảo: *100 điều nên biết về phong tục Việt Nam*, phần "Những ngày tốt xấu": https://medialib.qlgd.edu.vn/Uploads/THU_VIEN/shn/2/2016/UserFiles/SachMoi.Net-100-dieu-nen-biet-ve-phong-tuc-viet-nam-f7dacc99-1b63-415b-8252-9f3cba99882c.pdf#page=140
 
-## Cập nhật từ V2.0.1 đang chạy
-1. Sao lưu mã nguồn V2.0.1 (tag hoặc tải ZIP GitHub), xuất cả hai bản JSON sổ lịch và hồ sơ bản mệnh.
-2. Dùng **V2.0.2 Update**; giải nén rồi ghép/chép đè nội dung bên trong thư mục MyLich vào đúng thư mục dự án cũ. Gói có module câu nói, thư mục mới `assets/`, giao diện, cache, tài liệu và test thay đổi. Giữ nguyên file không có trong Update. Nếu đang dùng V2.0 hoặc cũ hơn, chọn **V2.0.2 Full Source**.
-3. Upload đúng vị trí cả thư mục con, commit main. Không tạo repo mới, đổi URL hay upload chính file ZIP lên Pages.
-4. Chờ triển khai, mở app khi có Internet và tải lại; nếu còn phiên bản cũ, đóng hẳn app rồi mở lại, tải lại lần nữa. Vào Cài đặt kiểm tra V2.0.2 và offline sẵn sàng.
-5. Kiểm tra lịch ngày và thẻ mới; đổi câu, chuyển ngày, bật/tắt trong Cài đặt; thử lại sổ lịch và hồ sơ/lá số. Bật máy bay, tắt Wi-Fi, mở lại và đổi câu. Không cần cài lại PWA hay xóa dữ liệu web.
+## Cập nhật từ V2.0.2 đang chạy
+1. Sao lưu bản V2.0.2 (tag hoặc tải ZIP GitHub), xuất JSON sổ lịch và hồ sơ bản mệnh.
+2. Dùng **V2.0.3 Update**; giải nén, ghép/chép đè nội dung bên trong thư mục MyLich vào thư mục dự án cũ. Các file thay đổi gồm ảnh WebP độ phân giải cao hơn, CSS/giao diện, service worker, tài liệu và kiểm thử. Giữ nguyên các file không có trong Update. Nếu đang dùng V2.0.1/cũ hơn chọn **V2.0.3 Full Source**.
+3. Upload đúng vị trí kể cả thư mục con, commit main, đợi GitHub Pages triển khai. Không upload file ZIP thay cho mã nguồn.
+4. Mở lại app khi có mạng, tải lại. Nếu chưa thấy tranh lớn/V2.0.3, đóng hẳn app rồi mở lại/tải lại. Kiểm tra trạng thái offline sẵn sàng.
+5. Vào Lịch ngày, thử chuyển ngày, nút Đổi, Cài đặt (bật/tắt Nền tranh lịch ngày), sáng/tối và mở lại ở chế độ máy bay. Giữ URL và không xóa dữ liệu web.
  
 ## Chạy thử trên Windows/PC
 1. Giải nén ZIP; mở thư mục **MyLich** chứa index.html, sw.js, manifest.webmanifest.
@@ -208,17 +214,17 @@ npm install --no-save playwright
 npx playwright install chromium
 npm run test:ui
 ```
-Có thể đặt BASE_URL và CHROMIUM_PATH để dùng server và Chromium khác. Suite interface-browser.test.cjs kiểm tra 320/390/430/768/1440 px, điều hướng, thao tác nhanh, độ rộng vùng chạm thanh tab, bản mệnh/Tử Vi, dark mode và CSS offline. daily-note-browser.test.cjs kiểm tra 320/390/1440 px, đủ 160 câu và 9 ảnh, bật/tắt, đổi theo ngày, đổi tay, decode ảnh offline và bố cục không tràn. App khi triển khai Pages **không** cần các công cụ kiểm thử này, không tải node_modules lên.
+Có thể đặt BASE_URL và CHROMIUM_PATH để dùng server và Chromium khác. Suite interface-browser.test.cjs kiểm tra 320/390/430/768/1440 px, điều hướng, thao tác nhanh, độ rộng vùng chạm thanh tab, bản mệnh/Tử Vi, dark mode và CSS offline. daily-note-browser.test.cjs kiểm tra 320/390/1440 px, đủ 160 câu và 9 ảnh, nền tranh đúng vị trí không méo, tắt/bật nền và lời hay độc lập, đổi theo ngày, đổi tay, decode ảnh offline và bố cục không tràn. App khi triển khai Pages **không** cần các công cụ kiểm thử này, không tải node_modules lên.
 
-### Kiểm tra nâng cấp cache V2.0.1 → V2.0.2 tùy chọn
-Giải nén bản V2.0.1 vào thư mục riêng, đã cài Playwright. Trên PowerShell:
+### Kiểm tra nâng cấp cache V2.0.2 → V2.0.3 tùy chọn
+Giải nén nguồn V2.0.2 ở thư mục riêng, đã cài Playwright. Trên PowerShell:
 ```powershell
-$env:V201_PATH = "C:\duong-dan\MyLich-V2.0.1"
+$env:V202_PATH = "C:\duong-dan\MyLich-V2.0.2"
 npm run test:upgrade
 ```
-Trên Linux/macOS: `V201_PATH=/path/to/MyLich-V2.0.1 npm run test:upgrade`. Có thể dùng V20_PATH/V13_PATH với bản nguồn cũ tương ứng. Test tự khởi động máy chủ, nạp bản cũ, đổi nguồn sang V2.0.2, xác nhận worker, cache và dữ liệu, lá số, ảnh và đổi câu offline.
+Trên Linux/macOS: `V202_PATH=/path/to/MyLich-V2.0.2 npm run test:upgrade`. Có thể dùng V201_PATH/V20_PATH/V13_PATH với các nguồn cũ tương ứng. Test nạp bản cũ, chuyển nguồn sang V2.0.3, kiểm tra worker/cache, dữ liệu, chế độ tối, tùy chọn câu nói cũ, lá số và nền tranh mới offline.
 
-### Nâng cấp V2.0.2 → phiên bản sau
+### Nâng cấp V2.0.3 → phiên bản sau
 - Sao lưu mã nguồn cũ. Sửa module tương ứng. Chạy test rồi cập nhật VERSION trong sw.js và version trong package.json.
 - Nếu thêm file được import khi offline, thêm vào ASSETS trong sw.js. Commit và kiểm tra lại Pages.
 - Service worker cài cache mới trước khi kích hoạt; chỉ xóa cache cũ đúng scope MyLịch.

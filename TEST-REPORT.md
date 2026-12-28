@@ -1,7 +1,15 @@
-# Báo cáo kiểm thử V2.0.2 – Lời hay mỗi ngày
+# Báo cáo kiểm thử V2.0.3 – Lịch ngày nền tranh
 Ngày kiểm thử: 28/12/2026.
 
-## Kết quả V2.0.2
+## Kết quả V2.0.3
+- 54/54 nhóm test lõi kế thừa đạt. Toàn bộ 7 bộ test Chromium/Playwright từ V1.0 đến V2.0.3 đạt, gồm giao diện 320/390/430/768/1440 px, không request ngoài hoặc lỗi JS trong các luồng test.
+- Nền tranh lớn mặc định nằm trong tờ lịch, không lặp thumbnail; 160 câu và 9 tranh đổi được bằng nút Đổi, ngày tháng không đổi, ảnh vẫn vuông và không tràn ngang. Kiểm tra 320/390/1440 px, bật/tắt nền tranh và câu nói độc lập; tắt nền khôi phục thẻ ảnh nhỏ, bật/tắt được giữ qua tải lại offline. Kiểm tra CSS nền và giải mã WebP 1050×1050 khi mất mạng.
+- QA ảnh chụp tờ lịch ngày 25/07/2025 (1/6 âm nhuận) trên 390 px với cả 9 nền, theme sáng và tối; đối chiếu ngày dương, âm, dấu hắc đạo, 12 thần/tiết khí/nạp âm và điều khiển ngày. Kiểm tra 390 px sáng/tối và desktop 1440 px ngày 28/12/2026. Không thấy che mất nội dung. Ảnh nền có thể bị cắt theo khung (không kéo méo); số ngày vẫn hiển thị bằng chữ thực.
+- Thay ảnh bằng bản WebP 263.296 byte, 1050×1050, mỗi ô 350×350 từ tranh gốc V2.0.2, tăng khoảng 117 KiB để xem nền lớn. Không phát sinh API/asset ngoài; service worker cache phiên bản mới.
+- Nâng cấp thật V2.0.2 → V2.0.3 đạt: cache đúng scope, giữ theme, dữ liệu sổ lịch/hồ sơ, cache/key MyPDF giả lập và tùy chọn ẩn câu nói bản cũ; nền tranh độc lập, bật lại lời hay và đổi tranh khi offline, lập lá số offline.
+- Giữ nguyên tất cả module nghiệp vụ, dữ liệu lịch/an sao, câu nói, cấu trúc lưu hồ sơ/sổ lịch, biểu tượng, manifest ID/scope. Thay giao diện, thêm duy nhất tùy chọn nền tranh, cập nhật WebP và version cache. Chưa thử iPhone/Safari thật; chưa deploy GitHub Pages của người dùng.
+
+## Kết quả V2.0.2 (lịch sử)
 - Toàn bộ 54/54 nhóm test lõi đạt: 50 nhóm kế thừa và 4 nhóm mới. Kiểm tra 160 câu duy nhất (80 câu dân gian phổ biến, 80 câu vui nguyên bản), độ dài, chu kỳ 160 ngày không lặp mặc định, 9 tranh trong 9 ngày, ngày biên 1800–2199, ngày trước 1970, năm nhuận, dữ liệu sai, đổi tay 160 câu không lặp.
 - Chromium/Playwright: chạy lại đủ 6 bộ test V1.0–V2.0.1 và bộ mới V2.0.2, đều đạt. Bộ mới ở 320, 390, 1440 px: thêm thẻ đúng ngày, 160 câu và 9 tranh qua thao tác đổi, ngày hiện tại không đổi khi đổi câu, không ghi localStorage khi xem, 160 câu không tràn ngang, nút bật/tắt giữ qua tải lại offline, chọn dark mode, artwork decode đúng 768×768 pixel và nằm trong cache, thao tác khi mất mạng, không request origin ngoài hoặc lỗi JS.
 - 9 minh họa gốc từ công cụ tạo ảnh, nén chung 1 WebP 143.864 byte; chỉ lấy dữ liệu trong gói nguồn khi chạy. Kiểm tra ảnh chụp giao diện 390px (sáng/tối) và 1440px; nội dung nằm dưới tờ lịch ngày, nút nhanh vẫn ngay bên dưới.

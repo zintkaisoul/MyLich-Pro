@@ -441,19 +441,17 @@
  padding:10px 13px 10px 10px;background:var(--panel);border:1px solid var(--line);
  border-radius:17px;box-shadow:var(--shadow);min-width:0
 }
-.daily-note-art{
- aspect-ratio:1;background-color:var(--secondary);background-image:url('../assets/daily-notes.webp');
- background-repeat:no-repeat;background-size:300% 300%;border-radius:12px;min-width:0
-}
-.daily-note-art[data-art="0"]{background-position:0% 0%}
-.daily-note-art[data-art="1"]{background-position:50% 0%}
-.daily-note-art[data-art="2"]{background-position:100% 0%}
-.daily-note-art[data-art="3"]{background-position:0% 50%}
-.daily-note-art[data-art="4"]{background-position:50% 50%}
-.daily-note-art[data-art="5"]{background-position:100% 50%}
-.daily-note-art[data-art="6"]{background-position:0% 100%}
-.daily-note-art[data-art="7"]{background-position:50% 100%}
-.daily-note-art[data-art="8"]{background-position:100% 100%}
+.daily-art{background-image:url('../assets/daily-notes.webp');background-size:300% 300%;background-repeat:no-repeat;background-color:var(--secondary)}
+.daily-note-art{aspect-ratio:1;border-radius:12px;min-width:0}
+.daily-art[data-art="0"]{background-position:0% 0%}
+.daily-art[data-art="1"]{background-position:50% 0%}
+.daily-art[data-art="2"]{background-position:100% 0%}
+.daily-art[data-art="3"]{background-position:0% 50%}
+.daily-art[data-art="4"]{background-position:50% 50%}
+.daily-art[data-art="5"]{background-position:100% 50%}
+.daily-art[data-art="6"]{background-position:0% 100%}
+.daily-art[data-art="7"]{background-position:50% 100%}
+.daily-art[data-art="8"]{background-position:100% 100%}
 .daily-note-content{min-width:0}
 .daily-note-head{display:flex;align-items:center;justify-content:space-between;gap:4px;margin:-3px 0 1px}
 .daily-note-head h2{color:var(--brand-ink);font-size:12px;font-weight:730;letter-spacing:0;line-height:1.3}
@@ -469,18 +467,18 @@
 .daily-note-setting{margin:0;cursor:pointer;min-height:62px}
 .daily-note-setting>span{flex:1;min-width:0;display:grid}
 .daily-note-setting .note{display:block;margin-top:3px;font-weight:400}
-#daily-note-toggle{
+:is(#daily-note-toggle,#hero-art-toggle){
  appearance:none;-webkit-appearance:none;position:relative;display:block;flex:none;
  width:47px;height:27px;min-width:47px;min-height:27px;padding:0;margin:0;
  border:1px solid var(--line);border-radius:30px;background:var(--secondary);
  transition:background .15s;cursor:pointer
 }
-#daily-note-toggle:before{
+:is(#daily-note-toggle,#hero-art-toggle):before{
  content:"";position:absolute;left:3px;top:3px;width:19px;height:19px;border-radius:50%;
  background:var(--muted);transition:transform .15s,background .15s
 }
-#daily-note-toggle:checked{background:var(--brand);border-color:var(--brand)}
-#daily-note-toggle:checked:before{background:var(--panel);transform:translateX(20px)}
+:is(#daily-note-toggle,#hero-art-toggle):checked{background:var(--brand);border-color:var(--brand)}
+:is(#daily-note-toggle,#hero-art-toggle):checked:before{background:var(--panel);transform:translateX(20px)}
 @media screen and (max-width:800px){
  .day-layout .daily-note{order:2}
  .daily-note{grid-template-columns:85px minmax(0,1fr);gap:10px;padding:8px 10px 8px 8px;border-radius:16px}
@@ -493,5 +491,94 @@
  .daily-note-text{font-size:13.5px}
 }
 @media(prefers-reduced-motion:reduce){
- .daily-note-next,#daily-note-toggle,#daily-note-toggle:before{transition:none}
+ .daily-note-next,:is(#daily-note-toggle,#hero-art-toggle),:is(#daily-note-toggle,#hero-art-toggle):before{transition:none}
+}
+
+/* V2.0.3 — illustrated calendar leaf, original nine local paintings.
+   The artwork occupies the big calendar card rather than duplicating a thumbnail.
+   Date controls and all calendar facts remain real text over high-contrast surfaces. */
+@media screen{
+ .day-hero.illustrated-hero{
+  position:relative;isolation:isolate;overflow:hidden;
+  background:#fbf5e4;color:#203e33;
+  --hero-ink:#203e33;--hero-muted:#395748;--hero-panel:rgba(255,252,240,.94);--hero-line:rgba(86,111,85,.24);
+  --hero-lunar:#963e32;--hero-badge-bg:#e3eddc;--hero-badge-ink:#28533c;
+  --hero-fade:linear-gradient(90deg,#faf5e6 0%,rgba(250,245,230,.96) 25%,rgba(250,245,230,.82) 39%,rgba(250,245,230,.27) 61%,rgba(250,245,230,.03) 84%);
+  padding:14px 20px 13px;
+ }
+ [data-theme="dark"] .day-hero.illustrated-hero{
+  background:#20382e;color:#f6f4e7;
+  --hero-ink:#f6f4e7;--hero-muted:#deeadb;--hero-panel:rgba(28,46,37,.94);--hero-line:rgba(211,236,210,.25);
+  --hero-lunar:#f3b7a0;--hero-badge-bg:#3e5843;--hero-badge-ink:#d4efc9;
+  --hero-fade:linear-gradient(90deg,#1c362b 0%,rgba(28,54,43,.96) 24%,rgba(28,54,43,.82) 39%,rgba(28,54,43,.28) 61%,rgba(28,54,43,.04) 84%);
+ }
+ .illustrated-hero:before,.illustrated-hero:after{display:none}
+ .hero-art-wrap{position:absolute;inset:0;overflow:hidden;z-index:0;pointer-events:none}
+ .hero-art{
+  position:absolute;left:63%;top:45%;transform:translate(-50%,-50%);
+  width:max(100%,345px);aspect-ratio:1/1;min-width:0;border-radius:0
+ }
+ .hero-art-wrap:after{content:"";position:absolute;inset:0;background:var(--hero-fade)}
+ [data-theme="dark"] .hero-art{opacity:.88}
+ .illustrated-hero .hero-controls,.illustrated-hero .hero-main,.illustrated-hero .hero-foot{position:relative;z-index:1}
+ .illustrated-hero .hero-controls button{
+  background:var(--hero-panel);color:var(--hero-ink);border:1px solid var(--hero-line);
+  box-shadow:0 1px 8px #13231a10
+ }
+ .illustrated-hero .hero-controls button:hover{background:var(--panel);color:var(--text)}
+ .illustrated-hero .hero-main{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;padding:11px 0 8px;align-items:end}
+ .illustrated-hero .solar-hero{grid-column:1;grid-row:1;min-height:138px;padding-left:5px;display:flex;flex-direction:column;justify-content:center}
+ .illustrated-hero .solar-label,.illustrated-hero .solar-month{color:var(--hero-muted)}
+ .illustrated-hero .solar-num,.illustrated-hero .weekday{color:var(--hero-ink)}
+ .illustrated-hero .solar-num{font-size:clamp(78px,8vw,105px);line-height:.98;letter-spacing:-.075em}
+ .illustrated-hero .weekday{margin-top:4px}
+ .illustrated-hero .lunar-hero{
+  grid-column:1/-1;grid-row:2;display:grid;
+  grid-template-columns:minmax(0,1fr) minmax(0,1.12fr) auto;
+  grid-template-rows:auto auto;align-items:center;align-content:center;gap:2px 11px;
+  background:var(--hero-panel);color:var(--hero-ink);border:1px solid var(--hero-line);
+  border-radius:14px;padding:10px 12px;
+ }
+ .illustrated-hero .lunar-tag{grid-column:1;grid-row:1;color:var(--hero-muted)}
+ .illustrated-hero .lunar-tag .svg-icon{stroke:var(--hero-muted)}
+ .illustrated-hero .lunar-num{grid-column:1;grid-row:2;color:var(--hero-lunar);margin:0;font-size:clamp(29px,3.5vw,43px);line-height:1.05}
+ .illustrated-hero .lunar-text{grid-column:2;grid-row:1/3;color:var(--hero-muted);margin:0;font-size:13px;line-height:1.38}
+ .illustrated-hero .hero-badge{grid-column:3;grid-row:1/3;align-self:center;justify-self:end;margin:0;font-size:11px;background:var(--hero-badge-bg);color:var(--hero-badge-ink);white-space:nowrap}
+ .illustrated-hero .hero-badge.inauspicious{background:#f4e1d5;color:#894533}
+ [data-theme="dark"] .illustrated-hero .hero-badge.inauspicious{background:#624139;color:#f6c1ac}
+ .illustrated-hero .hero-foot{background:var(--hero-panel);color:var(--hero-muted);border:1px solid var(--hero-line);border-radius:10px;padding:7px 10px;align-items:center}
+ .illustrated-hero .hero-foot>span:last-child{color:var(--hero-ink)}
+ .daily-note.note-with-hero-art{display:block;padding:8px 12px}
+ .note-with-hero-art .daily-note-content{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto auto;gap:3px 8px;align-items:start}
+ .note-with-hero-art .daily-note-head{display:contents}
+ .note-with-hero-art .daily-note-head h2{grid-column:1;grid-row:1}
+ .note-with-hero-art .daily-note-next{grid-column:2;grid-row:1/3;align-self:center}
+ .note-with-hero-art .daily-note-content>div[aria-live]{grid-column:1;grid-row:2;min-width:0}
+}
+@media screen and (max-width:1050px){
+ .illustrated-hero .lunar-hero{grid-template-columns:minmax(0,.88fr) minmax(0,1.12fr);grid-template-rows:auto auto auto;gap:2px 10px}
+ .illustrated-hero .lunar-num{grid-row:2/4;font-size:36px}
+ .illustrated-hero .lunar-text{grid-column:2;grid-row:1/3;font-size:12px}
+ .illustrated-hero .hero-badge{grid-column:2;grid-row:3;justify-self:start;align-self:start;margin-top:2px}
+}
+@media screen and (max-width:800px){
+ .day-hero.illustrated-hero{padding:10px 12px 11px}
+ .hero-art{left:62%;top:43%;width:max(100%,345px)}
+ .illustrated-hero .hero-main{gap:9px;padding:10px 0 8px}
+ .illustrated-hero .solar-hero{min-height:128px;padding-left:5px}
+ .illustrated-hero .solar-num{font-size:78px;line-height:1}
+ .illustrated-hero .lunar-hero{padding:9px 11px;border-radius:13px;gap:2px 9px}
+ .illustrated-hero .lunar-num{font-size:37px}
+ .illustrated-hero .solar-label,.illustrated-hero .lunar-tag{font-size:12px}
+ .illustrated-hero .hero-foot{padding:6px 9px;font-size:11px}
+ .daily-note.note-with-hero-art{padding:9px 11px}
+}
+@media screen and (max-width:375px){
+ .day-hero.illustrated-hero{padding:9px 10px 10px}
+ .illustrated-hero .solar-hero{min-height:116px}
+ .illustrated-hero .solar-num{font-size:72px}
+ .illustrated-hero .lunar-hero{padding:8px 9px}
+ .illustrated-hero .lunar-num{font-size:32px}
+ .illustrated-hero .lunar-text{font-size:11.5px}
+ .illustrated-hero .hero-badge{font-size:10px}
 }
