@@ -1,15 +1,23 @@
-# Báo cáo kiểm thử V1.0
+# Báo cáo kiểm thử V1.1
 Ngày kiểm thử: 28/12/2026.
-- Node.js 24: 8/8 nhóm test đạt, gồm 146.097/146.097 ngày chuyển đổi âm-dương-âm hai chiều theo bảng thư viện. Đối chiếu mốc tham khảo độc lập; không đồng nghĩa đã xác minh thiên văn từng ngày với nguồn độc lập.
+- Node.js 24: 17/17 nhóm test đạt (8 nhóm hồi quy V1.0 + 9 nhóm V1.1), gồm 146.097/146.097 ngày chuyển đổi âm-dương-âm hai chiều theo bảng thư viện. Đối chiếu mốc tham khảo độc lập; không đồng nghĩa đã xác minh thiên văn từng ngày với nguồn độc lập.
 - Chromium 158, Playwright: tải app ở đường dẫn con /MyLich/, chọn ngày, chuyển ngày, lọc giờ, lịch tháng/năm, đổi ngày thuận/nghịch và từ chối tháng nhuận sai, lưu dark mode qua reload, tải lại và điều hướng ở chế độ offline đều đạt.
+- V1.1: 8 loại công việc, 3 mức kết quả, bộ lọc Tam nương/Nguyệt kỵ, cuối tuần, lục xung theo năm âm, khoảng 1–366 ngày, giao của giờ hoàng đạo và Lục Nhâm; ngày nhuận và biên 1800/2199; phân loại toàn bộ 8 nhóm trên 365 ngày năm 2026.
+- Playwright V1.1: tra cứu khoảng tùy chỉnh, phân nhóm, sắp xếp, hiện thêm, mở lịch ngày rồi quay lại giữ bộ lọc; năm sinh, cuối tuần, chọn công việc, ngày kết thúc sai, khoảng quá dài, preset tháng, dark mode; tải lại và tra cứu trong chế độ offline. Kiểm tra màn hình desktop 1440 × 1000, mobile 320 × 844 và 390 × 844, không tràn ngang ở các luồng chính.
+- Kiểm thử nâng cấp thật trên máy chủ cục bộ: cài V1.0, đổi nguồn sang V1.1, đợi controller mới, reload; cache V1.0 được loại, cache giả lập của MyPDF còn nguyên, V1.1 tra cứu offline thành công.
 - Theo dõi request thực tế trong các luồng trên: không có request đến origin bên ngoài; không có lỗi JavaScript.
 - Kiểm tra viewport desktop 1440 × 1000 và mobile 390 × 844 (mô phỏng): lịch ngày/tháng/năm không tràn ngang. Đã kiểm tra hình chụp giao diện desktop và mobile.
 - Chưa có kiểm thử trực tiếp trên iPhone/Safari thật; cần người dùng thử thao tác Add to Home Screen, cache, cảm ứng, hiển thị và cập nhật bản mới.
 - Chưa deploy trên GitHub của người dùng; mã nguồn đã chuẩn bị đường dẫn tương đối cho GitHub Pages.
 - Các bảng dân gian không có chuẩn duy nhất. Kiểm thử Lục Nhâm xác nhận đúng công thức chọn; không xác nhận dự báo tốt/xấu hay hiệu quả thực tế.
 
+## Ví dụ đối chiếu bộ lọc V1.1
+Từ 28/12/2026 đến 26/01/2027, mục xuất hành, loại Tam nương và Nguyệt kỵ, không lọc tuổi/cuối tuần: 30 ngày được tra; 4 Phù hợp, 2 Cân nhắc, 24 Không khớp. Ngày 28/12/2026 (20/11 âm, Bính Tý, Hoàng đạo, Trực Kiến) phù hợp bộ quy tắc; giao khung giờ hoàng đạo và Lục Nhâm là Sửu (01:00–03:00) và Thân (15:00–17:00). Khi nhập tuổi Canh Ngọ 1990 thì ngày Bính Tý bị loại theo quy tắc lục xung. Đây chỉ là kiểm chứng cơ chế tra cứu truyền thống.
+
 ## Nguồn đối chiếu
 - BNEWS 28/12/2026: https://bnews.vn/lich-am-duong-hom-nay-ngay-28-12-2026-xem-ngay-tot-xau-gio-hoang-dao/466424.html
 - Báo Hà Tĩnh 28/12/2026: https://baohatinh.vn/lich-van-nien/ngay-28-12-2026.html
 - Hồ Ngọc Đức: https://xemamlich.uhm.vn/JavaScript/vncal_js.html
 - Công thức Lục Nhâm: https://www.damayman.com/phong-thuy/xuat-hanh-ly-thuan-phong.html
+
+- *100 điều nên biết về phong tục Việt Nam*, phần ngày tốt xấu: https://medialib.qlgd.edu.vn/Uploads/THU_VIEN/shn/2/2016/UserFiles/SachMoi.Net-100-dieu-nen-biet-ve-phong-tuc-viet-nam-f7dacc99-1b63-415b-8252-9f3cba99882c.pdf#page=140

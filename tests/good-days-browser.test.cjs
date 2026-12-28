@@ -1,0 +1,48 @@
+const {chromium}=require('playwright');
+const assert=require('node:assert/strict');
+const BASE=process.env.BASE_URL||'http://127.0.0.1:8080/';
+const launch=()=>chromium.launch({...(process.env.CHROMIUM_PATH?{executablePath:process.env.CHROMIUM_PATH}:{}),headless:true,args:['--no-sandbox']});
+(async()=>{
+ const browser=await launch(), ctx=await browser.newContext({viewport:{width:1440,height:1000},colorScheme:'light'});
+ const p=await ctx.newPage(),errors=[],external=[];p.on('pageerror',e=>errors.push(e.message));p.on('request',r=>{if(!r.url().startsWith(new URL(BASE).origin+'/'))external.push(r.url())});
+ await p.goto(BASE);await p.locator('.day-hero').waitFor();await p.waitForFunction(()=>document.querySelector('#offline-status').textContent==='Offline sẵn sàng');
+ await p.locator('#side-nav [data-nav="good"]').click();await p.locator('#good-form').waitFor();
+ await p.locator('#good-start').fill('2026-12-28');await p.locator('#good-end').fill('2027-01-26');await p.locator('.good-submit').click();
+ assert.equal(await p.locator('[data-good-filter=preferred] strong').textContent(),'4');
+ assert.deepEqual(await p.locator('[data-good-result]').evaluateAll(es=>es.map(e=>e.dataset.goodResult)),['2026-12-28','2027-01-06','2027-01-08','2027-01-24']);
+ assert.match(await p.locator('[data-good-result="2026-12-28"]').textContent(),/Sửu, Thân/);
+ assert.match(await p.locator('[data-good-result="2026-12-28"]').textContent(),/Trực Kiến/);
+ if(process.env.PREVIEW_DIR)await p.screenshot({path:process.env.PREVIEW_DIR+'/good-desktop.png'});
+ await p.locator('[data-good-filter=all]').first().click();assert.equal(await p.locator('[data-good-result]').count(),12);await p.locator('[data-good-more]').click();assert.equal(await p.locator('[data-good-result]').count(),24);
+ await p.locator('#good-sort').selectOption('level');assert.equal(await p.locator('[data-good-result]').first().getAttribute('data-level'),'preferred');
+ await p.locator('[data-good-filter=consider]').click();assert.equal(await p.locator('[data-good-result]').count(),2);
+ await p.locator('[data-good-filter=preferred]').click();await p.locator('[data-good-result="2026-12-28"] .good-open').click();await p.locator('.day-hero').waitFor();assert.equal(await p.locator('.solar-num').textContent(),'28');await p.locator('#side-nav [data-nav=good]').click();await p.locator('#good-form').waitFor();assert.equal(await p.locator('#good-start').inputValue(),'2026-12-28');
+ console.log('PASS V1.1 search, criteria, filters, sort, pagination, date detail, state return');
+ await p.locator('.good-advanced summary').click();await p.locator('#good-birth').fill('1990');assert.match(await p.locator('#good-age-note').textContent(),/Canh Ngọ/);await p.locator('.good-submit').click();assert.equal(await p.locator('[data-good-result="2026-12-28"]').count(),0);
+ await p.locator('[data-good-filter=all]').first().click();assert.match(await p.locator('[data-good-result="2026-12-28"]').textContent(),/Lục xung tuổi/);
+ await p.locator('#good-birth').fill('');await p.locator('[name=weekendOnly]').check();await p.locator('.good-submit').click();assert.equal(await p.locator('[data-good-filter=all] strong').textContent(),'8');
+ await p.locator('#good-activity').selectOption('wedding');await p.locator('[name=weekendOnly]').uncheck();await p.locator('.good-submit').click();assert.equal(await p.locator('[data-good-filter=preferred] strong').textContent(),'3');
+ await p.locator('#good-end').fill('2026-12-27');await p.locator('.good-submit').click();assert.match(await p.locator('#good-error').textContent(),/trước ngày bắt đầu/);
+ await p.locator('#good-start').fill('2026-12-28');await p.locator('#good-end').fill('2028-01-01');await p.locator('.good-submit').click();assert.match(await p.locator('#good-error').textContent(),/366/);
+ await p.locator('#good-start').fill('2026-12-28');await p.locator('#good-end').fill('2027-01-26');await p.locator('.good-submit').click();assert.equal(await p.locator('#good-error').textContent(),'');
+ await p.locator('[data-good-preset="month"]').click();assert.equal(await p.locator('#good-start').inputValue(),'2026-12-01');assert.equal(await p.locator('#good-end').inputValue(),'2026-12-31');
+ console.log('PASS V1.1 age, weekend, activity, validation and preset controls');
+ await p.locator('#theme-toggle').click();assert.equal(await p.locator('html').getAttribute('data-theme'),'dark');await p.locator('.good-submit').click();if(process.env.PREVIEW_DIR)await p.screenshot({path:process.env.PREVIEW_DIR+'/good-dark.png'});
+ const cacheKeys=await p.evaluate(()=>caches.keys());assert.ok(cacheKeys.some(k=>k.endsWith('1.1.0')));
+ await ctx.setOffline(true);await p.reload();await p.locator('#good-form').waitFor();await p.locator('#good-start').fill('2026-12-28');await p.locator('#good-end').fill('2027-01-26');await p.locator('.good-submit').click();assert.equal(await p.locator('[data-good-filter=preferred] strong').textContent(),'4');assert.equal(await p.locator('html').getAttribute('data-theme'),'dark');
+ assert.deepEqual(errors,[]);assert.deepEqual(external,[]);console.log('PASS V1.1 dark mode, offline reload + actual search, no external requests or JS errors');await ctx.close();
+ for(const w of [320,390]){
+  const mob=await browser.newContext({viewport:{width:w,height:844},isMobile:true,hasTouch:true,deviceScaleFactor:1});
+  const mp=await mob.newPage();await mp.goto(BASE);await mp.locator('.day-hero').waitFor();await mp.locator('#bottom-nav [data-nav=good]').click();await mp.locator('#good-form').waitFor();
+  assert.equal(await mp.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
+  if(process.env.PREVIEW_DIR&&w===390)await mp.screenshot({path:process.env.PREVIEW_DIR+'/good-mobile-form.png'});
+  await mp.locator('#good-start').fill('2026-12-28');await mp.locator('#good-end').fill('2027-01-26');await mp.locator('.good-submit').click();assert.equal(await mp.locator('[data-good-filter=preferred] strong').textContent(),'4');await mp.waitForTimeout(700);
+  assert.equal(await mp.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
+  if(process.env.PREVIEW_DIR&&w===390)await mp.screenshot({path:process.env.PREVIEW_DIR+'/good-mobile-result.png'});
+  await mp.locator('[data-good-result="2026-12-28"] .good-open').click();await mp.locator('.day-hero').waitFor();assert.equal(await mp.locator('.solar-num').textContent(),'28');
+  await mp.locator('[data-action=good-from-day]').click();await mp.locator('#good-form').waitFor();assert.equal(await mp.locator('#good-start').inputValue(),'2026-12-28');
+  await mob.close();
+ }
+ console.log('PASS V1.1 mobile 320/390px, navigation, search & deep link (no horizontal overflow)');
+ await browser.close();
+})().catch(e=>{console.error(e);process.exit(1)});
