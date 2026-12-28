@@ -1,4 +1,4 @@
-# MyLịch Pro – Zero Cost V2.0
+# MyLịch Pro – Zero Cost V2.0.1 (UI Refresh)
 Lịch vạn niên Việt Nam, một PWA độc lập với MyPDF Pro. Biết tuốt × ChatGPT.
 
 ## Chức năng
@@ -10,6 +10,15 @@ Lịch vạn niên Việt Nam, một PWA độc lập với MyPDF Pro. Biết tu
 - Sáng/tối/theo hệ thống, PWA, offline sau lần tải và kích hoạt service worker thành công.
 - Tất cả thư viện, biểu tượng, CSS, JavaScript nằm cùng dự án. Không backend, API, quảng cáo, analytics, tài khoản, CDN hoặc font tải mạng.
 
+## V2.0.1 – Giao diện mới, giữ nguyên chức năng V2.0
+- Bản cập nhật tập trung vào trải nghiệm sử dụng, không thêm tính năng luận giải hay thay đổi công thức lịch, hồ sơ bản mệnh, bộ máy an 109 sao, cấu trúc dữ liệu hay khóa lưu trữ. PWA vẫn có cùng URL, manifest ID, scope và biểu tượng.
+- Lịch ngày mới: tách ngày dương lớn, ô lịch âm nổi bật, ngày trong tuần, Hoàng/Hắc đạo; lối tắt **Giờ hoàng đạo**, **Xuất hành**, **Thêm sự kiện** ngay bên dưới. Hai lối tắt đầu cuộn đến bảng hiện có; nút thêm mở cùng form sự kiện của ngày đang xem. Trên điện thoại các bảng giờ được đưa lên trước, mọi mục cũ vẫn có bên dưới.
+- Thanh điều hướng 6 mục giữ nguyên: Ngày, Tháng, Năm, Ngày tốt, Sổ lịch, Thêm. Hiển thị tiêu đề màn hình và trạng thái offline trên đầu trang điện thoại; tab đang chọn dễ nhận biết. Nút chính, điều hướng, nhiều nút lọc và nút trong form được tăng vùng chạm lên khoảng 44px trở lên; ô lịch 7 cột ở máy rất hẹp cần nhỏ hơn theo chiều ngang để không tràn.
+- Lịch tháng gọn hơn, âm/dương và dấu ngày tốt/xấu, ngày lễ/cá nhân dễ phân biệt; bảng ngày đã chọn đặt 2 hành động cạnh nhau trên điện thoại. Lịch năm hiển thị một tháng mỗi hàng trên máy nhỏ để dễ chạm ngày; màn hình rộng giữ nhiều cột.
+- Mục Thêm chia thành hai nhóm Bản mệnh & Tử vi và Công cụ & Cài đặt; form, dialog ở đáy màn hình, nút, thẻ, danh sách và màu tối đồng nhất. Form ngày/giờ dùng điều khiển gốc của thiết bị, định dạng trình bày theo trình duyệt/iOS.
+- Lưới Tử Vi 12 cung và danh sách đủ sao giữ nguyên; cải thiện chữ/dấu cung, thêm nút **Trở về lá số** ở cuối chi tiết cung. Bản in A4 cũ không đổi. CSS mới `css/interface.css` chỉ áp dụng cho màn hình và được cache offline. Không font/CDN/ảnh tải mạng.
+- Bản số hiệu 2.0.1 dành riêng cho UI/UX và cache. Không phải V2.1 luận giải. Vẫn Zero Cost, Offline First, không quảng cáo, không API; không gửi dữ liệu sinh đi. iPhone thật cần được thử sau khi cài từ Pages.
+ 
 ## Mới trong V2.0 – Tử Vi Đẩu Số
 - Mở **Tử Vi Đẩu Số** ở thanh bên máy tính hoặc **Thêm → Tử Vi Đẩu Số** trên điện thoại. Chọn hồ sơ V1.3 đã lưu hoặc nhập thông tin mới; có thể nhấn **Lập lá số Tử Vi** ngay trong kết quả hồ sơ bản mệnh. Không bắt buộc tên thật.
 - Nhập ngày dương hoặc âm (gồm tháng nhuận), chọn Nam/Nữ theo phương pháp truyền thống, giờ sinh chính xác hoặc giờ địa chi. Nếu hồ sơ chưa có giờ sinh hoặc đang chọn Cả Nam/Nữ thì cần bổ sung ở màn hình Tử Vi; không tự giả định. Việc lập lá số không sửa hồ sơ đã lưu.
@@ -87,13 +96,13 @@ Bảng ưu tiên của 5 nhóm đầu kế thừa `GOOD_CONSTRUCTIONS_FOR_ACTIVI
 
 Tam nương áp dụng các ngày âm 3, 7, 13, 18, 22, 27; Nguyệt kỵ áp dụng ngày 5, 14, 23. Quy ước này áp dụng cả tháng nhuận. Một số tài liệu và trường phái có cách khác nhau. Tham khảo: *100 điều nên biết về phong tục Việt Nam*, phần "Những ngày tốt xấu": https://medialib.qlgd.edu.vn/Uploads/THU_VIEN/shn/2/2016/UserFiles/SachMoi.Net-100-dieu-nen-biet-ve-phong-tuc-viet-nam-f7dacc99-1b63-415b-8252-9f3cba99882c.pdf#page=140
 
-## Cập nhật từ V1.3 đang chạy
-1. Sao lưu V1.3 (tạo tag hoặc tải ZIP từ GitHub), xuất cả hai bản JSON sổ lịch và hồ sơ bản mệnh.
-2. Dùng gói **V2.0 Update**; giải nén và chép đè/ghép nội dung bên trong thư mục MyLich vào đúng thư mục dự án cũ. Gói cập nhật chỉ chứa file thay đổi/thêm mới, bao gồm thư mục mới `libs/lasotuvi/`. Giữ nguyên các file không có trong Update. Nếu dùng **Full Source**, có thể chép đè toàn bộ.
-3. Upload file vào đúng vị trí, kể cả thư mục con, commit main. Không tạo repo mới, đổi URL hay upload chính file ZIP lên Pages.
-4. Chờ GitHub Pages triển khai. Mở app bằng Internet, tải lại; nếu còn V1.3, đóng hẳn app rồi mở lại/tải lại lần nữa để worker mới tiếp quản. Vào Cài đặt kiểm tra V2.0 và trạng thái ngoại tuyến.
-5. Kiểm tra hồ sơ/sổ lịch cũ, vào Tử Vi Đẩu Số, dùng một hồ sơ và lập lá số. Bật máy bay, tắt Wi-Fi, mở lại rồi lập lại lá số. Không cần cài lại PWA hoặc xóa dữ liệu web.
-
+## Cập nhật từ V2.0 đang chạy
+1. Sao lưu nguyên thư mục V2.0 (tag hoặc tải ZIP từ GitHub), xuất cả hai bản JSON sổ lịch và hồ sơ bản mệnh.
+2. Dùng gói **V2.0.1 UI Update** (chỉ dành cho nền V2.0); giải nén rồi ghép/chép đè nội dung bên trong thư mục MyLich vào đúng thư mục dự án cũ. Gói cập nhật có CSS `css/interface.css`, các file giao diện/app shell, cache, tài liệu và test thay đổi. Giữ nguyên file không có trong bản Update. Nếu xuất phát từ V1.3 hoặc cũ hơn, dùng **Full Source V2.0.1**.
+3. Upload các file vào đúng vị trí, cả thư mục con; commit main. Không tạo repo mới, đổi URL hay upload chính file ZIP lên Pages.
+4. Chờ GitHub Pages triển khai thành công. Mở app khi có mạng, tải lại. Nếu còn V2.0, đóng hẳn app rồi mở lại/tải lại lần nữa để worker mới tiếp quản. Sau đó vào Cài đặt kiểm tra V2.0.1 và trạng thái ngoại tuyến.
+5. Thử lịch ngày/tháng, hồ sơ/sổ lịch cũ, lá số Tử Vi, các nút tắt giờ hoàng đạo/xuất hành/thêm sự kiện, dark mode. Bật máy bay, tắt Wi-Fi, mở lại app. Không cần cài lại PWA hay xóa dữ liệu web. Không xóa cache thủ công nếu chưa sao lưu.
+ 
 ## Chạy thử trên Windows/PC
 1. Giải nén ZIP; mở thư mục **MyLich** chứa index.html, sw.js, manifest.webmanifest.
 2. Nếu đã cài Python, mở CMD hoặc PowerShell tại thư mục MyLich:
@@ -135,7 +144,8 @@ Tài liệu Apple: https://support.apple.com/en-my/guide/iphone/iphea86e5236/ios
 ## Kiến trúc
 ```
 index.html                   App shell
-css/style.css                Responsive, theme sáng/tối
+css/style.css                Giao diện gốc và bản in Tử Vi
+css/interface.css            Lớp giao diện màn hình V2.0.1, sáng/tối, mobile
 js/app.js                    UI & điều hướng & thiết lập
 js/lunar-engine.js            Adapter thuần JS (ngày, Can Chi, tiết khí, lịch tháng)
 js/departure.js              Quy tắc giờ xuất hành riêng
@@ -157,7 +167,7 @@ manifest.webmanifest         Cấu hình PWA độc lập
 sw.js                         Cache offline theo scope/version
 tests/                        Kiểm thử lõi, kiểm thử trình duyệt
 ```
-Mở rộng: thêm module riêng cho lưu niên, Bát tự, thần số học; sử dụng adapter ngày và hồ sơ hiện có thay vì sửa thư viện. Các phần mở rộng này chưa có trong V2.0.
+Mở rộng: thêm module riêng cho lưu niên, Bát tự, thần số học; sử dụng adapter ngày và hồ sơ hiện có thay vì sửa thư viện. Các phần mở rộng này chưa có trong V2.0.1 và đang tạm hoãn để ưu tiên trải nghiệm.
 
 ## Nguồn & quy ước
 - @min98/vnlunar 1.0.7 từ npm: https://www.npmjs.com/package/@min98/vnlunar
@@ -190,17 +200,17 @@ npm install --no-save playwright
 npx playwright install chromium
 npm run test:ui
 ```
-Có thể đặt BASE_URL và CHROMIUM_PATH để dùng server và Chromium khác. App khi triển khai Pages **không** cần các công cụ kiểm thử này, không tải node_modules lên.
+Có thể đặt BASE_URL và CHROMIUM_PATH để dùng server và Chromium khác. Suite interface-browser.test.cjs kiểm tra 320/390/430/768/1440 px, điều hướng, thao tác nhanh, độ rộng vùng chạm thanh tab, bản mệnh/Tử Vi, dark mode và CSS mới offline. App khi triển khai Pages **không** cần các công cụ kiểm thử này, không tải node_modules lên.
 
-### Kiểm tra nâng cấp cache V1.3 → V2.0 tùy chọn
-Giải nén bản V1.3 vào thư mục riêng, đã cài Playwright như trên. Trên PowerShell:
+### Kiểm tra nâng cấp cache V2.0 → V2.0.1 tùy chọn
+Giải nén bản V2.0 vào thư mục riêng, đã cài Playwright. Trên PowerShell:
 ```powershell
-$env:V13_PATH = "C:\duong-dan\MyLich-V1.3"
+$env:V20_PATH = "C:\duong-dan\MyLich-V2.0"
 npm run test:upgrade
 ```
-Trên Linux/macOS: `V13_PATH=/path/to/MyLich-V1.3 npm run test:upgrade`. Test tự khởi động máy chủ cục bộ, nạp V1.3, thay nguồn bằng V2.0, kiểm tra worker mới, cache và localStorage không liên quan, giữ theme và sự kiện/hồ sơ cũ, lập lá số từ hồ sơ offline mà không sửa dữ liệu.
+Trên Linux/macOS: `V20_PATH=/path/to/MyLich-V2.0 npm run test:upgrade`. Có thể thử V1.3 → V2.0.1 bằng `V13_PATH` thay cho `V20_PATH` với bản nguồn cũ tương ứng. Test tự khởi động máy chủ, nạp bản cũ, thay nguồn bằng V2.0.1, kiểm tra worker và CSS mới offline, cache/localStorage không liên quan, giữ theme và sự kiện/hồ sơ cũ, lập lá số từ hồ sơ offline mà không sửa dữ liệu.
 
-### Nâng cấp V2.0 → phiên bản sau
+### Nâng cấp V2.0.1 → phiên bản sau
 - Sao lưu mã nguồn cũ. Sửa module tương ứng. Chạy test rồi cập nhật VERSION trong sw.js và version trong package.json.
 - Nếu thêm file được import khi offline, thêm vào ASSETS trong sw.js. Commit và kiểm tra lại Pages.
 - Service worker cài cache mới trước khi kích hoạt; chỉ xóa cache cũ đúng scope MyLịch.

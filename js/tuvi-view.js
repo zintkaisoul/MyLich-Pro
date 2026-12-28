@@ -55,7 +55,7 @@ function detailHtml(r,t){
  return `<section class="panel tv-detail" id="tuvi-detail"><div class="tv-detail-head"><div><small>${p.stem} ${p.branch} · Hành ${p.element}</small><h2>Cung ${p.name}</h2></div><div class="tv-markers">${p.isThan?badge('Thân cư','than'):''}${p.tuan?badge('Tuần','blocker'):''}${p.triet?badge('Triệt','blocker'):''}</div></div>
  <div class="tv-detail-facts"><div><small>Đại hạn (tuổi mụ)</small><strong>${p.daiHanStart}–${p.daiHanEnd}</strong></div><div><small>Tiểu hạn năm chi</small><strong>${p.tieuHanChi}</strong></div><div><small>Số sao</small><strong>${p.stars.length}</strong></div></div>
  <div class="tv-related"><span>Tam hợp:</span>${rel.trine.map(q=>`<button class="btn" type="button" data-tuvi-palace="${q.pos}">${q.name} · ${q.branch}</button>`).join('')}<span>Xung chiếu:</span><button class="btn" type="button" data-tuvi-palace="${rel.opposite.pos}">${rel.opposite.name} · ${rel.opposite.branch}</button></div>
- ${groupList}</section>`;
+ ${groupList}<button type="button" class="btn tv-back-chart" data-tuvi-back-chart="1">↑ Trở về lá số</button></section>`;
 }
 function resultHtml(r){
  if(!r)return '<section class="panel birth-empty"><h2>Lập lá số Tử Vi</h2><p>Chọn hồ sơ hoặc nhập ngày, giờ sinh. Bản đồ 12 cung sẽ hiển thị sao nguyên cục và đại hạn, tiểu hạn theo năm âm lịch.</p><p class="note">Tất cả tính toán tại máy. Không có luận đoán tự động.</p></section>';
@@ -114,6 +114,7 @@ export function mountTuvi(container,store,rerender){
   if(b.dataset.tuviReset){setTuviProfile(null);rerender();return}
   if(!chart)return;
   if(b.dataset.tuviPalace){selected=Number(b.dataset.tuviPalace);updateResult();$('#tuvi-detail').scrollIntoView({block:'start',behavior:'smooth'});return}
+  if(b.dataset.tuviBackChart){$('.tv-controls').scrollIntoView({block:'start'});return}
   if(b.dataset.tuviMode){viewMode=b.dataset.tuviMode;updateResult();return}
   if(b.dataset.tuviYearStep){const n=yearView+Number(b.dataset.tuviYearStep);timingForYear(chart,n);yearView=n;updateResult();return}
   if(b.dataset.tuviPrint){window.print()}

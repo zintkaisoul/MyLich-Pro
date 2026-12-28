@@ -1,5 +1,16 @@
-# Báo cáo kiểm thử V2.0
+# Báo cáo kiểm thử V2.0.1 – UI Refresh
 Ngày kiểm thử: 28/12/2026.
+
+## Kết quả cập nhật giao diện V2.0.1
+- So sánh byte-for-byte với gói Full Source V2.0: các lõi lịch/ngày tốt, lịch lặp, hồ sơ bản mệnh, storage, engine Tử Vi, dữ liệu sao, toàn bộ thư viện và icon không thay đổi. Thay đổi là app shell, CSS màn hình, bố cục/điều hướng, nút quay lại lá số, metadata màu và version cache. Không thay schema/localStorage hoặc đường dẫn app.
+- Node.js: chạy lại đủ 50/50 test lõi cũ, tất cả đạt. Chromium/Playwright: chạy lại toàn bộ 5 bộ test trình duyệt V1.0–V2.0, tất cả đạt.
+- Bộ test giao diện mới tại 320, 390, 430, 768 và 1440 px: 5/5 kích thước đạt, 6 mục điều hướng điện thoại, vùng chạm mỗi tab >=44×44 px, hiển thị title và offline, bảng giờ/xuất hành qua lối tắt, thêm sự kiện đúng ngày đang xem, ngày/tháng/năm, ngày tốt, sổ lịch, hồ sơ, Tử Vi, nút quay lại lưới và danh sách đủ sao, đổi lịch/cài đặt, theme tối, tải CSS mới khi reload offline; không tràn ngang qua các luồng test, không request ra origin bên ngoài, không lỗi JavaScript.
+- Kiểm tra ảnh chụp giao diện màn hình ngày, tháng, năm, ngày tốt, sổ lịch, hồ sơ, Thêm, lá số lưới/danh sách, dark mode trên desktop và mobile. Đã điều chỉnh để lịch tháng 5 tuần và hành động ngày chọn hiển thị vừa màn hình 390×844; các tháng 6 tuần hoặc viewport nhỏ hơn có thể cuộn. Ô lịch 7 cột trên máy rất hẹp không thể luôn đủ 44px ngang; giữ toàn bộ ô ngày nhìn được với thao tác chạm.
+- Xuất lại PDF lá số bằng Chromium: 1 trang A4, đủ 12 cung, giữ layout in cũ; CSS giao diện mới chỉ áp dụng cho màn hình. Tên thử cố ý chứa HTML hiển thị như văn bản, không chạy script.
+- Nâng cấp thực tế qua máy chủ cục bộ V2.0 → V2.0.1 và V1.3 → V2.0.1: cả hai đạt; cache đúng scope/version, cache và localStorage giả lập MyPDF còn nguyên, dữ liệu sự kiện và hồ sơ giữ nguyên, theme cũ được giữ, lập lá số và giao diện mới offline thành công.
+- Kiểm tra bằng trình duyệt Chromium với viewport mô phỏng. Chưa thử thiết bị iPhone/Safari thật, bàn phím iOS hay cài app màn hình chính thật. Chưa deploy GitHub Pages của người dùng. Cần người dùng thử trong thiết bị sau khi nâng cấp.
+
+## Kiểm thử chức năng kế thừa từ V2.0 (đã chạy lại) 
 - Node.js 24: 50/50 nhóm test đạt (8 nhóm V1.0 + 9 nhóm V1.1 + 11 nhóm V1.2 + 12 nhóm V1.3 + 10 nhóm V2.0), gồm 146.097/146.097 ngày chuyển đổi âm-dương-âm hai chiều theo bảng thư viện. Đối chiếu mốc tham khảo độc lập; không đồng nghĩa đã xác minh thiên văn từng ngày với nguồn độc lập.
 - Chromium 158, Playwright: tải app ở đường dẫn con /MyLich/, chọn ngày, chuyển ngày, lọc giờ, lịch tháng/năm, đổi ngày thuận/nghịch và từ chối tháng nhuận sai, lưu dark mode qua reload, tải lại và điều hướng ở chế độ offline đều đạt.
 - V1.1: 8 loại công việc, 3 mức kết quả, bộ lọc Tam nương/Nguyệt kỵ, cuối tuần, lục xung theo năm âm, khoảng 1–366 ngày, giao của giờ hoàng đạo và Lục Nhâm; ngày nhuận và biên 1800/2199; phân loại toàn bộ 8 nhóm trên 365 ngày năm 2026.
