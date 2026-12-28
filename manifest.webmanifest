@@ -1,0 +1,6 @@
+{
+ "name":"MyLịch Pro – Lịch vạn niên Việt Nam","short_name":"MyLịch Pro","id":"./","start_url":"./","scope":"./","lang":"vi","display":"standalone","background_color":"#f5f2ec","theme_color":"#a53930","description":"Lịch âm dương Việt Nam không quảng cáo, hoạt động offline.","icons":[
+ {"src":"./icons/icon-192.png","sizes":"192x192","type":"image/png","purpose":"any"},
+ {"src":"./icons/icon-512.png","sizes":"512x512","type":"image/png","purpose":"any"},
+ {"src":"./icons/icon-maskable-512.png","sizes":"512x512","type":"image/png","purpose":"maskable"}]
+}
