@@ -1,4 +1,4 @@
-# MyLịch Pro – Zero Cost V1.2
+# MyLịch Pro – Zero Cost V1.3
 Lịch vạn niên Việt Nam, một PWA độc lập với MyPDF Pro. Biết tuốt × ChatGPT.
 
 ## Chức năng
@@ -10,7 +10,29 @@ Lịch vạn niên Việt Nam, một PWA độc lập với MyPDF Pro. Biết tu
 - Sáng/tối/theo hệ thống, PWA, offline sau lần tải và kích hoạt service worker thành công.
 - Tất cả thư viện, biểu tượng, CSS, JavaScript nằm cùng dự án. Không backend, API, quảng cáo, analytics, tài khoản, CDN hoặc font tải mạng.
 
-## Mới trong V1.2 – Sổ lịch cá nhân
+## Mới trong V1.3 – Hồ sơ bản mệnh
+- Máy tính: chọn **Hồ sơ bản mệnh** trên thanh bên. Điện thoại: chọn **Thêm → Hồ sơ bản mệnh**.
+- Nhập tên/biệt danh (tùy chọn), ngày sinh dương hoặc âm (cho phép tháng nhuận), giờ sinh chính xác, giờ địa chi hoặc không biết. Chọn Nam, Nữ hoặc Cả Nam/Nữ cho hệ tính cung phi. Khi đổi loại lịch, ngày hợp lệ được chuyển đổi; ngày âm sai/tháng nhuận không tồn tại được báo lỗi.
+- Nhấn **Tra cứu** để tính trong bộ nhớ phiên, không ghi hồ sơ. Chọn **Lưu hồ sơ** để ghi dữ liệu vào bộ nhớ cục bộ. Tối đa 50 hồ sơ; tên tối đa 100 ký tự. Mở, sửa, xóa có xác nhận; có mở nhanh hồ sơ trên điện thoại.
+- Kết quả: ngày sinh âm/dương, Can Chi năm/tháng âm/ngày/giờ (nếu có), âm dương Can năm, con giáp, hành của Can/Chi, **nạp âm năm sinh** và ngũ hành sinh/khắc theo nạp âm. Hiển thị cung phi, hành cung, Đông/Tây tứ mệnh, bốn hướng Sinh Khí/Thiên Y/Diên Niên/Phục Vị. Nếu không chọn Nam/Nữ thì hiển thị cả hai. Quan hệ tuổi gồm tam hợp, lục hợp, lục xung trực tiếp và nhóm tứ hành xung.
+- Nút **Tra ngày tốt theo năm sinh** lấy năm sinh âm lịch đã quy đổi, chuyển sang bộ lọc địa chi lục xung của V1.1 trong phiên. Không chuyển tên/ngày/giờ vào bộ lọc.
+- Mã nguồn tính toán hoàn toàn tại máy, không gọi API. Lưu dữ liệu riêng theo scope, không ảnh hưởng key sự kiện V1.2. Tệp **MyLich_BanMenh_YYYY-MM-DD.json** là bản sao lưu riêng cho hồ sơ (tệp sổ lịch V1.2 vẫn xuất riêng). Gộp giữ bản đang có khi trùng ID hoặc Thay thế sau xác nhận. Giới hạn 1 MB, kiểm tra schema, số hồ sơ, trùng mã, ngày/giờ.
+- Không mặc định lưu thông tin đã tra cứu; không yêu cầu tên thật, giấy tờ hoặc tài khoản. Dữ liệu localStorage và JSON không mã hóa, script cùng origin có thể đọc bộ nhớ; đừng nhập thông tin nhạy cảm, giữ bản sao lưu riêng tư. Trình duyệt/iOS có thể thu hồi bộ nhớ hoặc xóa khi đổi địa chỉ ứng dụng.
+- **Chưa lập lá số tử vi hay Bát tự, chưa phân tích thần số học.** Profile lưu ngày dương chuẩn ISO, loại lịch nhập, lựa chọn theo hệ cung phi, kiểu giờ và giá trị giờ để module tương lai có thể tái sử dụng. Chưa hỗ trợ nơi sinh/múi giờ ngoài UTC+7 hoặc hiệu chỉnh giờ mặt trời.
+
+### Quy ước bản mệnh
+- Năm tính theo **Tết âm lịch** của lịch Việt Nam UTC+7, áp dụng nhất quán cho Can Chi/nạp âm/cung phi. Cung phi theo phương pháp tra năm sinh âm lịch. Một số trường phái Bát Trạch/Bát tự dùng Lập Xuân; kết quả có thể khác ở khoảng giữa hai mốc. Tháng Can Chi ở đây theo tháng âm, không phải tháng tiết khí. Giờ Tý (23:00–01:00) dùng Can Chi ngày dương đang nhập cho cả hai đầu; không tự đổi sang ngày hôm sau ở 23:00.
+- Cung phi: rút gọn tổng chữ số của đủ bốn chữ số năm âm về 1–9; nam rút gọn 11 trừ số đó, nữ rút gọn số đó cộng 4. Trung cung số 5 quy về Khôn cho nam, Cấn cho nữ. Bảng 1 Khảm, 2 Khôn, 3 Chấn, 4 Tốn, 6 Càn, 7 Đoài, 8 Cấn, 9 Ly. Đối chiếu bảng bốn hướng truyền thống; không phải phép đánh giá kỹ thuật phương hướng nhà.
+- Can Chi năm và nạp âm dùng bảng 60 hoa giáp vnLunar; không nhầm hành của Thiên Can/Địa Chi với hành nạp âm hoặc hành cung phi. Nạp âm giữ chính tả của thư viện (ví dụ Phúc Đăng Hỏa).
+- Tam hợp lấy các chi cách 4 vị trí, lục hợp theo 6 cặp, lục xung cách 6 vị trí. Nhóm tứ hành xung gồm 4 chi cách nhau 3 vị trí, không phải bốn chi đều xung trực tiếp với nhau.
+- Các quy tắc trên là thông tin văn hóa truyền thống, không dự báo tính cách, sức khỏe, tình duyên, tài chính hay kết quả thực tế; không dùng để quyết định quan hệ hoặc hướng nhà thay cho tiêu chí kỹ thuật.
+- Nguồn công thức cung phi: https://langdanonnuoc.danang.vn/bang-tra-cuu-cung-menh/
+- Bảng cung phi, hành và hướng: https://amlichvietnam.vn/kien-thuc/ngu-hanh/cung-menh
+- Quan hệ địa chi: https://www.bat-tu.vn/blog/luc-hop-luc-xung-12-dia-chi
+- Nạp âm đối chiếu: https://tracuutuvi.com.vn/article/luc-thap-hoa-giap-la-gi
+- Nguồn chỉ dùng đối chiếu quy tắc; không tải nội dung của chúng trong ứng dụng.
+
+## V1.2 – Sổ lịch cá nhân
 - Mở **Sổ lịch** (điện thoại) hoặc **Sổ lịch cá nhân** (máy tính). Có thể thêm sự kiện từ lịch ngày/tháng và tìm các ngày có dấu tím.
 - Sáu nhóm: sinh nhật, ngày giỗ, kỷ niệm, lịch hẹn, ghi chú và khác. Mỗi sự kiện có tên, ngày, loại và ghi chú tùy chọn. Chọn ngày âm (bao gồm tháng nhuận) hoặc dương, lặp một lần hoặc hằng năm. Khi chọn ngày giỗ mới, mặc định lịch âm và lặp hằng năm; có thể sửa tùy ý.
 - Danh sách đếm ngược, sự kiện hôm nay, sắp tới (sau hôm nay), đã qua/không có lần tới; tìm theo tên hoặc nội dung, lọc loại, sửa, xóa có xác nhận. Sự kiện lặp được đối chiếu từng năm bằng lõi lịch Việt Nam theo UTC+7.
@@ -51,12 +73,12 @@ Bảng ưu tiên của 5 nhóm đầu kế thừa `GOOD_CONSTRUCTIONS_FOR_ACTIVI
 
 Tam nương áp dụng các ngày âm 3, 7, 13, 18, 22, 27; Nguyệt kỵ áp dụng ngày 5, 14, 23. Quy ước này áp dụng cả tháng nhuận. Một số tài liệu và trường phái có cách khác nhau. Tham khảo: *100 điều nên biết về phong tục Việt Nam*, phần "Những ngày tốt xấu": https://medialib.qlgd.edu.vn/Uploads/THU_VIEN/shn/2/2016/UserFiles/SachMoi.Net-100-dieu-nen-biet-ve-phong-tuc-viet-nam-f7dacc99-1b63-415b-8252-9f3cba99882c.pdf#page=140
 
-## Cập nhật từ V1.1 đang chạy
-1. Sao lưu V1.1 (tạo tag hoặc tải ZIP từ GitHub).
-2. Dùng gói **V1.2 Update**; giải nén và chép đè nội dung bên trong thư mục MyLich vào đúng thư mục dự án cũ. Gói cập nhật chỉ chứa các file thay đổi hoặc thêm mới; thư viện MIT, icon, manifest và các file không đổi giữ nguyên.
+## Cập nhật từ V1.2 đang chạy
+1. Sao lưu V1.2 (tạo tag hoặc tải ZIP từ GitHub), xuất bản sao lưu JSON sổ lịch cá nhân.
+2. Dùng gói **V1.3 Update**; giải nén và chép đè nội dung bên trong thư mục MyLich vào đúng thư mục dự án cũ. Gói cập nhật chỉ chứa các file thay đổi hoặc thêm mới. Thư viện MIT, icon, manifest giữ nguyên.
 3. Upload các file vào đúng vị trí, commit main. Không tạo repo mới, đổi URL hay upload file ZIP lên Pages. Nếu dùng **Full Source**, có thể chép đè toàn bộ nội dung.
-4. Chờ GitHub Pages triển khai. Mở app bằng Internet, tải lại; nếu vẫn hiện V1.1, đóng hẳn ứng dụng rồi mở lại/tải lại lần nữa để worker mới tiếp quản. Vào Cài đặt kiểm tra V1.2 và trạng thái ngoại tuyến.
-5. Thêm một sự kiện thử, xuất JSON, bật chế độ máy bay và mở lại Sổ lịch. Không cần cài lại PWA hoặc xóa dữ liệu web; sao lưu sự kiện trước khi cân nhắc xóa dữ liệu.
+4. Chờ GitHub Pages triển khai. Mở app bằng Internet, tải lại; nếu vẫn hiện V1.2, đóng hẳn ứng dụng rồi mở lại/tải lại lần nữa để worker mới tiếp quản. Vào Cài đặt kiểm tra V1.3 và trạng thái ngoại tuyến.
+5. Mở Sổ lịch kiểm tra dữ liệu cũ. Tra cứu bản mệnh, lưu thử một hồ sơ và xuất JSON, bật chế độ máy bay và mở lại. Không cần cài lại PWA hoặc xóa dữ liệu web.
 
 ## Chạy thử trên Windows/PC
 1. Giải nén ZIP; mở thư mục **MyLich** chứa index.html, sw.js, manifest.webmanifest.
@@ -91,7 +113,7 @@ Tài liệu GitHub: https://docs.github.com/en/pages/getting-started-with-github
 1. Mở URL HTTPS bằng Safari (không phải trình duyệt trong Facebook/Zalo).
 2. Chạm Chia sẻ → Thêm vào MH chính / Add to Home Screen → bật Mở dưới dạng ứng dụng web (Open as Web App) nếu có → Thêm.
 3. Mở icon MyLịch Pro trên màn hình chính, chờ ứng dụng tải đầy đủ. Vào Cài đặt kiểm tra “Bộ nhớ đệm đã sẵn sàng”.
-4. Bật chế độ máy bay (tắt cả Wi-Fi), mở lại icon và thử lịch ngày, tháng, năm, chuyển đổi, tra cứu ngày tốt và sổ lịch cá nhân.
+4. Bật chế độ máy bay (tắt cả Wi-Fi), mở lại icon và thử lịch ngày, tháng, năm, chuyển đổi, tra cứu ngày tốt, sổ lịch cá nhân và hồ sơ bản mệnh.
 5. iOS có thể thu hồi cache khi thiếu bộ nhớ hoặc sau khi xóa dữ liệu Safari. Nếu gặp lỗi, mở lại có mạng. Chỉ cần lưu cache lần đầu, không cần mạng cho các chức năng chính. Sự kiện cá nhân có thể mất khi trình duyệt thu hồi dữ liệu; khôi phục từ tệp JSON đã lưu.
 
 Tài liệu Apple: https://support.apple.com/en-my/guide/iphone/iphea86e5236/ios
@@ -109,13 +131,16 @@ js/good-days-view.js          Giao diện, bộ lọc và trạng thái phiên
 js/personal-events.js         Kiểm tra dữ liệu, lịch lặp, đếm ngược
 js/personal-storage.js        Lưu cục bộ, sao lưu và khôi phục
 js/personal-view.js           Sổ lịch, hội thoại sự kiện và dấu lịch
+js/birth-profile.js           Schema và quy tắc bản mệnh thuần JS
+js/profile-store.js           Lưu/sao lưu hồ sơ riêng theo scope
+js/profile-view.js            Form, kết quả, danh sách và khôi phục hồ sơ
 libs/vnlunar/                vnLunar 1.0.7, MIT + bản quyền
 icons/                       180/192/512 + maskable
 manifest.webmanifest         Cấu hình PWA độc lập
 sw.js                         Cache offline theo scope/version
 tests/                        Kiểm thử lõi, kiểm thử trình duyệt
 ```
-Mở rộng: thêm module riêng cho tử vi/bát tự/thần số học; sử dụng adapter ngày thay vì sửa thư viện. Các tính năng này **chưa có trong V1.2**.
+Mở rộng: thêm module riêng cho tử vi/bát tự/thần số học; sử dụng adapter ngày thay vì sửa thư viện. Các tính năng này **chưa có trong V1.3**.
 
 ## Nguồn & quy ước
 - @min98/vnlunar 1.0.7 từ npm: https://www.npmjs.com/package/@min98/vnlunar
@@ -132,7 +157,7 @@ Mở rộng: thêm module riêng cho tử vi/bát tự/thần số học; sử d
 ```sh
 npm test
 ```
-28 nhóm kiểm thử (8 của V1.0, 9 của V1.1, 11 của V1.2) gồm mốc ngày 28/12/2026, mốc Tết và tháng nhuận, bảng lịch 10–11/2026, xử lý ngày sai, múi giờ, công thức Lục Nhâm, ngày lễ/lưới tháng, và kiểm tra đổi đi-về toàn bộ 146.097 ngày dương từ 1800 đến 2199; 8 nhóm công việc, ngày kiêng, lục xung, giới hạn 366 ngày, lọc/sắp xếp và phân loại không mâu thuẫn. V1.2 kiểm tra lịch lặp âm/dương, ngày thiếu, tháng nhuận, năm biên, tính đếm ngược, giới hạn dữ liệu, JSON, bộ nhớ lỗi và khôi phục.
+40 nhóm kiểm thử (8 của V1.0, 9 của V1.1, 11 của V1.2, 12 của V1.3) gồm mốc ngày 28/12/2026, mốc Tết và tháng nhuận, bảng lịch 10–11/2026, xử lý ngày sai, múi giờ, công thức Lục Nhâm, ngày lễ/lưới tháng, và kiểm tra đổi đi-về toàn bộ 146.097 ngày dương từ 1800 đến 2199; 8 nhóm công việc, ngày kiêng, lục xung, giới hạn 366 ngày, lọc/sắp xếp và phân loại không mâu thuẫn. V1.2 kiểm tra lịch lặp âm/dương, ngày thiếu, tháng nhuận, năm biên, tính đếm ngược, giới hạn dữ liệu, JSON, bộ nhớ lỗi và khôi phục. V1.3 kiểm tra Can Chi/nạp âm năm, mốc Tết, tháng nhuận, cung phi đủ năm âm 1799–2199, giờ địa chi đủ 1.440 phút, quan hệ 12 chi/ngũ hành, schema, nhập xuất và lưu bộ nhớ.
 
 ### Trình duyệt tùy chọn (chỉ dành cho phát triển)
 Chạy web server ở localhost:8080 trước; một cửa sổ terminal khác:
@@ -143,15 +168,15 @@ npm run test:ui
 ```
 Có thể đặt BASE_URL và CHROMIUM_PATH để dùng server và Chromium khác. App khi triển khai Pages **không** cần các công cụ kiểm thử này, không tải node_modules lên.
 
-### Kiểm tra nâng cấp cache V1.1 → V1.2 tùy chọn
-Giải nén bản V1.1 trong thư mục riêng, đã cài Playwright như trên. Trên PowerShell:
+### Kiểm tra nâng cấp cache V1.2 → V1.3 tùy chọn
+Giải nén bản V1.2 trong thư mục riêng, đã cài Playwright như trên. Trên PowerShell:
 ```powershell
-$env:V11_PATH = "C:\duong-dan\MyLich-V1.1"
+$env:V12_PATH = "C:\duong-dan\MyLich-V1.2"
 npm run test:upgrade
 ```
-Trên Linux/macOS: `V11_PATH=/path/to/MyLich-V1.1 npm run test:upgrade`. Test tự khởi động máy chủ cục bộ, nạp ứng dụng cũ, thay mã nguồn V1.2, kiểm tra worker mới, cache và localStorage không liên quan, giữ theme, tra cứu và lưu sự kiện offline.
+Trên Linux/macOS: `V12_PATH=/path/to/MyLich-V1.2 npm run test:upgrade`. Test tự khởi động máy chủ cục bộ, nạp ứng dụng cũ, thay mã nguồn V1.3, kiểm tra worker mới, cache và localStorage không liên quan, giữ theme và dữ liệu ngày giỗ V1.2, tra cứu/lưu hồ sơ offline.
  
-### Nâng cấp V1.2 → phiên bản sau
+### Nâng cấp V1.3 → phiên bản sau
 - Sao lưu mã nguồn cũ. Sửa module tương ứng. Chạy test rồi cập nhật VERSION trong sw.js và version trong package.json.
 - Nếu thêm file được import khi offline, thêm vào ASSETS trong sw.js. Commit và kiểm tra lại Pages.
 - Service worker cài cache mới trước khi kích hoạt; chỉ xóa cache cũ đúng scope MyLịch.

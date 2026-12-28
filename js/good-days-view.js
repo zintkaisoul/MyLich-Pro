@@ -20,6 +20,10 @@ export function setGoodDaysRange(s,mode='days'){
  const query={...st.query,...range};
  st.query=query;st.result=searchGoodDays(query);st.filter='preferred';st.limit=PAGE_SIZE;
 }
+export function setGoodDaysBirthYear(year){
+ const st=getState(),query={...st.query,birthYear:year};
+ st.query=query;st.result=searchGoodDays(query);st.filter='preferred';st.limit=PAGE_SIZE;st.advanced=true;
+}
 function ageText(year){if(year===''||year===null)return 'Tùy chọn. Chỉ xét địa chi lục xung.';try{return 'Tuổi '+yearChi(Number(year)).canChi+' · chỉ xét địa chi lục xung.'}catch{return 'Năm sinh âm lịch không hợp lệ.'}}
 function renderRows(st){
  const rows=visibleResults(st.result,st.filter,st.sort);

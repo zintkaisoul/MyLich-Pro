@@ -104,3 +104,43 @@ textarea:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
 @media(max-width:1050px){.personal-layout{grid-template-columns:minmax(225px,.85fr) minmax(0,1.4fr);gap:13px}.personal-card{padding:11px}.personal-search{grid-template-columns:1fr}.personal-card-top{gap:8px}.personal-countdown{max-width:86px}}
 @media(max-width:800px){.personal-layout{grid-template-columns:minmax(0,1fr);grid-template-areas:"summary" "list" "backup";gap:12px}.personal-search{grid-template-columns:minmax(0,1fr) minmax(0,128px)}.personal-filters button{font-size:12px;padding:5px 1px}.personal-card{padding:12px}.personal-card-title h3{font-size:15px}.personal-date-tile{min-width:58px;min-height:59px}.personal-date-tile strong{font-size:19px}.personal-countdown{font-size:10px;max-width:79px}.personal-toast{bottom:calc(76px + env(safe-area-inset-bottom))}.day-layout .personal-day-panel{order:3}.day-layout .day-directions{order:4}.day-layout .day-hours{order:5}.day-layout .day-departure{order:6}.day-layout .day-activities{order:7}.day-layout .day-mini-month{order:8}.day-layout .day-events{order:9}.day-layout .day-conflict{order:10}}
 @media(max-width:375px){.personal-search{grid-template-columns:minmax(0,1fr)}.personal-card-top{gap:6px}.personal-date-tile{min-width:53px;min-height:54px}.personal-date-tile strong{font-size:18px}.personal-card-title h3{font-size:14px}.personal-countdown{max-width:70px;padding:4px 5px}.personal-form-grid{gap:9px}#personal-dialog{padding:14px;max-height:calc(100dvh - 24px)}#personal-dialog .dialog-head{top:-14px}.personal-card-actions .btn{padding:5px 9px}}
+
+/* V1.3 — birth profile, responsive and offline. */
+.birth-layout{display:grid;grid-template-columns:minmax(300px,.95fr) minmax(0,1.5fr);gap:18px;align-items:start}
+.birth-controls,.birth-desktop-saved,.birth-result{display:grid;gap:16px;min-width:0}
+.birth-section-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:14px}
+.birth-section-head h2{font-size:19px}.birth-new{font-size:12px;min-height:34px;padding:5px 9px}
+#birth-form{display:grid;gap:7px}#birth-form label{font-size:12px;font-weight:650;margin:5px 0 2px}
+#birth-form input:not([type=checkbox]),#birth-form select{width:100%;max-width:100%;min-width:0;min-height:43px;font-size:15px}
+.birth-field-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}.birth-field-grid>div,.birth-lunar-grid>div{min-width:0}
+.birth-lunar-grid{display:grid;grid-template-columns:1fr 1fr 1.35fr;gap:7px}.birth-lunar-grid label{display:block}
+.birth-check{display:flex;align-items:center;gap:7px}.birth-check input{min-height:17px;width:17px;margin:0}
+.birth-date-note{padding:9px 10px;background:var(--green-bg);color:var(--green);border-radius:9px;font-size:12px;line-height:1.4}
+.birth-date-note.invalid{background:var(--secondary);color:var(--muted)}
+.birth-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:7px}.birth-actions .btn{min-width:0;padding:10px 6px}
+#birth-status{margin:4px 0 0;min-height:16px}#birth-error:empty{display:none}
+.birth-hero{background:linear-gradient(128deg,#85312b,#aa4939 65%,#a87945);color:#fff8e9;border-radius:var(--radius);padding:24px;overflow:hidden;box-shadow:var(--shadow)}
+.birth-hero-top{display:flex;gap:14px;justify-content:space-between;align-items:center}.birth-hero-top>div:first-child{min-width:0}
+.birth-kicker{font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#f5d6b6}
+.birth-hero h2{font-size:clamp(22px,3vw,31px);line-height:1.17;overflow-wrap:anywhere;margin:6px 0}
+.birth-hero p{font-size:13px;color:#ffe6cb}
+.birth-animal{border:1px solid #f5d6b655;background:#ffffff14;border-radius:50%;flex:0 0 83px;height:83px;display:flex;align-items:center;justify-content:center;flex-direction:column}
+.birth-animal strong{font-family:Georgia,serif;font-size:26px;line-height:1.1}.birth-animal span{font-size:11px;color:#ffdfbf}
+.birth-hero-bottom{border-top:1px solid #ffffff35;margin-top:20px;padding-top:18px;display:grid;grid-template-columns:1fr 1.3fr;gap:8px}
+.birth-hero-bottom>div{min-width:0;display:flex;flex-direction:column}.birth-hero-bottom small{color:#f5d6b6;font-size:11px}.birth-hero-bottom strong{font-size:clamp(18px,2.2vw,25px);line-height:1.25;margin:5px 0}.birth-hero-bottom span{font-size:12px;color:#ffe4c6}
+.birth-empty{text-align:center;min-height:260px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:25px}.birth-empty p{max-width:400px;color:var(--muted)}.birth-emblem{font-size:38px;color:var(--red);line-height:1}
+.birth-card h2,.birth-backup h2{margin-bottom:10px}.birth-facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.birth-fact{background:var(--secondary);border-radius:10px;padding:10px;min-width:0}.birth-fact small{display:block;font-size:11px;line-height:1.35}.birth-fact strong{display:block;font-size:15px;line-height:1.3;margin-top:5px;overflow-wrap:anywhere}
+.birth-palaces{display:grid;gap:11px;margin-top:13px}.birth-palace{border:1px solid var(--line);border-radius:13px;padding:13px}
+.birth-palace-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}.birth-palace-head small,.birth-palace-head strong{display:block}.birth-palace-head strong{font-size:22px}.birth-palace-head>span{font-size:12px;color:var(--red);background:var(--red-light);padding:5px 9px;border-radius:8px;white-space:nowrap}
+.birth-directions{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}.birth-directions .birth-fact{padding:8px}.birth-directions .birth-fact strong{font-size:13px}
+.birth-relations{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.birth-relations>div{background:var(--secondary);border-radius:11px;padding:11px;min-width:0}.birth-relations small,.birth-relations strong{display:block}.birth-relations strong{font-size:15px;margin-top:4px}.birth-good{width:100%;margin-top:12px}
+.birth-saved-list{display:grid;gap:7px;max-height:360px;overflow-y:auto}.birth-saved-row{display:flex;align-items:center;gap:7px;border-radius:11px;border:1px solid var(--line);padding:6px 8px}.birth-saved-row.active{border-color:var(--red);background:var(--red-light)}.birth-saved-row>button:first-child{text-align:left;flex:1;min-width:0;padding:6px}.birth-saved-row strong,.birth-saved-row small{display:block;overflow-wrap:anywhere}.birth-delete{min-height:36px;width:36px;color:var(--bad);flex:none}
+.birth-backup .btn,.birth-backup .personal-file-label{width:100%;margin-top:8px}.birth-backup [hidden]{display:none!important}#birth-import-preview{margin-top:12px;border-top:1px solid var(--line);padding-top:10px;display:grid;gap:6px}#birth-import-preview strong{font-size:13px}#birth-import-preview label{font-size:12px}
+#birth-form [hidden]{display:none!important}
+@media(max-width:1000px) and (min-width:801px){.birth-layout{grid-template-columns:1fr}.birth-controls{grid-template-columns:1fr 1fr;align-items:start}.birth-result{grid-column:1}}
+@media(max-width:800px){.birth-layout{display:flex;flex-direction:column;gap:13px}.birth-controls,.birth-desktop-saved{display:contents}.birth-form-wrap{order:0}.birth-result{order:1;display:grid;gap:12px;width:100%;scroll-margin-top:12px}.birth-saved{order:2}.birth-backup{order:3}.birth-layout>.panel,.birth-layout .birth-form-wrap,.birth-layout .birth-saved,.birth-layout .birth-backup{width:100%}.birth-hero{padding:18px}.birth-animal{flex-basis:65px;height:65px}.birth-animal strong{font-size:23px}.birth-facts{grid-template-columns:repeat(2,minmax(0,1fr))}.birth-directions{grid-template-columns:repeat(2,minmax(0,1fr))}.birth-form-wrap input,.birth-form-wrap select{font-size:16px!important}}
+@media(max-width:375px){.birth-field-grid{grid-template-columns:1fr}.birth-hero-bottom{grid-template-columns:1fr}.birth-hero-bottom>div+div{padding-top:8px}.birth-hero-top{gap:7px}.birth-hero p{font-size:12px}.birth-section-head h2{font-size:16px}}
+
+.birth-quick-pick{display:none}.birth-quick-pick label{font-size:12px;display:block;font-weight:650;margin-bottom:4px}.birth-quick-pick select{width:100%;min-width:0}
+@media(max-width:800px){.birth-quick-pick{display:block;margin-bottom:12px;padding-bottom:12px;border-bottom:1px solid var(--line)}}

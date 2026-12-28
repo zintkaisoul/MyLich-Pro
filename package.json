@@ -1,12 +1,12 @@
 {
   "name": "mylich-pro",
-  "version": "1.2.0",
+  "version": "1.3.0",
   "private": true,
   "type": "module",
   "scripts": {
-    "test": "node --test tests/calendar.test.js tests/good-days.test.js tests/personal-events.test.js",
+    "test": "node --test tests/calendar.test.js tests/good-days.test.js tests/personal-events.test.js tests/birth-profile.test.js",
     "start": "python3 -m http.server 8080",
-    "test:ui": "node tests/browser.test.cjs && node tests/good-days-browser.test.cjs && node tests/personal-browser.test.cjs",
+    "test:ui": "node tests/browser.test.cjs && node tests/good-days-browser.test.cjs && node tests/personal-browser.test.cjs && node tests/profile-browser.test.cjs",
     "test:upgrade": "node tests/upgrade-browser.test.cjs"
   }
 }

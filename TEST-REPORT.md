@@ -1,13 +1,16 @@
-# Báo cáo kiểm thử V1.2
+# Báo cáo kiểm thử V1.3
 Ngày kiểm thử: 28/12/2026.
-- Node.js 24: 28/28 nhóm test đạt (8 nhóm hồi quy V1.0 + 9 nhóm V1.1 + 11 nhóm V1.2), gồm 146.097/146.097 ngày chuyển đổi âm-dương-âm hai chiều theo bảng thư viện. Đối chiếu mốc tham khảo độc lập; không đồng nghĩa đã xác minh thiên văn từng ngày với nguồn độc lập.
+- Node.js 24: 40/40 nhóm test đạt (8 nhóm hồi quy V1.0 + 9 nhóm V1.1 + 11 nhóm V1.2 + 12 nhóm V1.3), gồm 146.097/146.097 ngày chuyển đổi âm-dương-âm hai chiều theo bảng thư viện. Đối chiếu mốc tham khảo độc lập; không đồng nghĩa đã xác minh thiên văn từng ngày với nguồn độc lập.
 - Chromium 158, Playwright: tải app ở đường dẫn con /MyLich/, chọn ngày, chuyển ngày, lọc giờ, lịch tháng/năm, đổi ngày thuận/nghịch và từ chối tháng nhuận sai, lưu dark mode qua reload, tải lại và điều hướng ở chế độ offline đều đạt.
 - V1.1: 8 loại công việc, 3 mức kết quả, bộ lọc Tam nương/Nguyệt kỵ, cuối tuần, lục xung theo năm âm, khoảng 1–366 ngày, giao của giờ hoàng đạo và Lục Nhâm; ngày nhuận và biên 1800/2199; phân loại toàn bộ 8 nhóm trên 365 ngày năm 2026.
 - Playwright V1.1: tra cứu khoảng tùy chỉnh, phân nhóm, sắp xếp, hiện thêm, mở lịch ngày rồi quay lại giữ bộ lọc; năm sinh, cuối tuần, chọn công việc, ngày kết thúc sai, khoảng quá dài, preset tháng, dark mode; tải lại và tra cứu trong chế độ offline. Kiểm tra màn hình desktop 1440 × 1000, mobile 320 × 844 và 390 × 844, không tràn ngang ở các luồng chính.
 - V1.2: kiểm tra sự kiện một lần và lặp hằng năm âm/dương; ngày 30 âm tháng thiếu, 29/2 năm không nhuận, tháng nhuận, biên năm, đếm ngược, kiểm tra schema và giới hạn dữ liệu, sao lưu, khôi phục, lỗi bộ nhớ và key theo scope.
 - Playwright V1.2: thêm ngày giỗ và lịch hẹn; sửa/xóa và hủy xóa; đối chiếu ngày âm/dương; dấu lịch tháng/ngày và giỗ lặp năm sau; tìm tên/ghi chú, lọc loại; ghi chú chứa HTML chỉ hiển thị văn bản; tải thật JSON, nhập lỗi không mất dữ liệu, gộp/giữ mã trùng và thay thế; reload offline giữ dữ liệu, tạo sự kiện mới offline; chế độ tối.
 - Mobile mô phỏng 320 và 390 px: sổ lịch, form, ngày sinh nhật 29/2 lặp hằng năm, lưu sự kiện, menu Thêm, Đổi ngày/Cài đặt, không tràn ngang.
-- Kiểm thử nâng cấp thật trên máy chủ cục bộ: cài V1.1, đổi nguồn sang V1.2, đợi controller mới, reload; cache V1.1 được loại, cache và key localStorage giả lập của MyPDF còn nguyên, giữ theme tối, tra cứu và tạo/lưu lại sự kiện offline thành công.
+- V1.3 lõi: 12 nhóm mới gồm Can Chi và nạp âm năm, ngày 09/02/2024 trước Tết và 10/02/2024 là Tết, tháng nhuận 2/2023, ngày không tồn tại, đối chiếu cung phi các mốc năm 1900–2024 (bao gồm 1990/2000, quy đổi số 5); kiểm tra tất cả năm âm 1799–2199 cho hai lựa chọn, đủ 1.440 phút giờ địa chi, đối xứng 12 chi, vòng sinh/khắc, ngày biên, schema, JSON, tách key, quota và lỗi bộ nhớ.
+- Playwright V1.3: tra cứu không gây ghi localStorage, tên chứa HTML hiển thị văn bản, đổi âm↔dương, tháng nhuận đúng/sai, lựa chọn giờ chính xác/địa chi/không biết, cung phi cả hai hoặc một, sửa/xóa/hủy xóa, mở hồ sơ, chuyển năm âm 2023 sang bộ lọc ngày tốt, tải thực JSON, từ chối tệp sổ lịch, gộp/trùng mã/thay thế, lưu/reload offline, dark mode. Mô phỏng 320 và 390 px, menu Thêm/mở nhanh hồ sơ và không tràn ngang.
+- Kiểm thử nâng cấp thật trên máy chủ cục bộ: cài V1.2, lưu thử ngày giỗ, đổi nguồn sang V1.3, đợi controller mới, reload. Cache V1.2 được loại, cache/key localStorage giả lập MyPDF và theme tối còn nguyên, ngày giỗ từ V1.2 vẫn còn, tra cứu ngày tốt và tạo/lưu hồ sơ mới ngoại tuyến thành công.
+- V1.3 chưa lập lá số tử vi hay Bát tự; chỉ tính theo Tết âm lịch, tháng âm và giờ dân sự UTC+7. Kết quả phương pháp khác (Lập Xuân/giờ Tý đổi ngày) có thể khác. Kiểm thử xác nhận công thức và xử lý dữ liệu, không xác nhận dự báo khoa học.
 - Giới hạn V1.2: chưa có push notification hoặc nhắc ngoài app; localStorage và JSON không mã hóa, dữ liệu có thể bị trình duyệt thu hồi, cần sao lưu định kỳ.
 - Theo dõi request thực tế trong các luồng trên: không có request đến origin bên ngoài; không có lỗi JavaScript.
 - Kiểm tra viewport desktop 1440 × 1000 và mobile 390 × 844 (mô phỏng): lịch ngày/tháng/năm không tràn ngang. Đã kiểm tra hình chụp giao diện desktop và mobile.
@@ -25,3 +28,9 @@ Từ 28/12/2026 đến 26/01/2027, mục xuất hành, loại Tam nương và Ng
 - Công thức Lục Nhâm: https://www.damayman.com/phong-thuy/xuat-hanh-ly-thuan-phong.html
 
 - *100 điều nên biết về phong tục Việt Nam*, phần ngày tốt xấu: https://medialib.qlgd.edu.vn/Uploads/THU_VIEN/shn/2/2016/UserFiles/SachMoi.Net-100-dieu-nen-biet-ve-phong-tuc-viet-nam-f7dacc99-1b63-415b-8252-9f3cba99882c.pdf#page=140
+
+## Nguồn đối chiếu bổ sung V1.3
+- Cung phi và quy đổi số 5: https://langdanonnuoc.danang.vn/bang-tra-cuu-cung-menh/
+- Bảng cung phi/hướng: https://amlichvietnam.vn/kien-thuc/ngu-hanh/cung-menh
+- Tam hợp, lục hợp, lục xung: https://www.bat-tu.vn/blog/luc-hop-luc-xung-12-dia-chi
+- Nạp âm: https://tracuutuvi.com.vn/article/luc-thap-hoa-giap-la-gi

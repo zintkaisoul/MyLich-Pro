@@ -1,8 +1,8 @@
 // Bump VERSION for every release. Cache names scoped to this PWA (not MyPDF).
-const VERSION='1.2.0';
+const VERSION='1.3.0';
 const PREFIX='mylich-pro-'+encodeURIComponent(self.registration.scope)+'-';
 const CACHE=PREFIX+VERSION;
-const ASSETS=['./','./index.html','./manifest.webmanifest','./css/style.css','./js/app.js','./js/lunar-engine.js','./js/departure.js','./js/holidays.js','./js/good-days.js','./js/good-days-view.js','./js/personal-events.js','./js/personal-storage.js','./js/personal-view.js','./libs/vnlunar/index.js','./libs/vnlunar/core.js','./libs/vnlunar/constants.js','./libs/vnlunar/calendar.js','./libs/vnlunar/almanac.js','./libs/vnlunar/astrology.js','./libs/vnlunar/direction.js','./libs/vnlunar/types.js','./libs/vnlunar/LICENSE','./icons/icon-180.png','./icons/icon-192.png','./icons/icon-512.png','./icons/icon-maskable-512.png'];
+const ASSETS=['./','./index.html','./manifest.webmanifest','./css/style.css','./js/app.js','./js/lunar-engine.js','./js/departure.js','./js/holidays.js','./js/good-days.js','./js/good-days-view.js','./js/personal-events.js','./js/personal-storage.js','./js/personal-view.js','./js/birth-profile.js','./js/profile-store.js','./js/profile-view.js','./libs/vnlunar/index.js','./libs/vnlunar/core.js','./libs/vnlunar/constants.js','./libs/vnlunar/calendar.js','./libs/vnlunar/almanac.js','./libs/vnlunar/astrology.js','./libs/vnlunar/direction.js','./libs/vnlunar/types.js','./libs/vnlunar/LICENSE','./icons/icon-180.png','./icons/icon-192.png','./icons/icon-512.png','./icons/icon-maskable-512.png'];
 async function prepareCache(){const c=await caches.open(CACHE);const missing=[];for(const path of ASSETS)if(!await c.match(path))missing.push(path);if(missing.length)await c.addAll(missing.map(path=>new Request(path,{cache:"reload"})));}
 self.addEventListener('install',event=>{event.waitUntil(prepareCache().then(()=>self.skipWaiting()))});
 self.addEventListener('message',event=>{if(event.data==='PREPARE_OFFLINE'&&event.ports[0])event.waitUntil(prepareCache().then(()=>event.ports[0].postMessage(true)).catch(()=>event.ports[0].postMessage(false)))});
