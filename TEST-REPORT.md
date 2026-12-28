@@ -1,7 +1,14 @@
-# Báo cáo kiểm thử V2.0.1 – UI Refresh
+# Báo cáo kiểm thử V2.0.2 – Lời hay mỗi ngày
 Ngày kiểm thử: 28/12/2026.
 
-## Kết quả cập nhật giao diện V2.0.1
+## Kết quả V2.0.2
+- Toàn bộ 54/54 nhóm test lõi đạt: 50 nhóm kế thừa và 4 nhóm mới. Kiểm tra 160 câu duy nhất (80 câu dân gian phổ biến, 80 câu vui nguyên bản), độ dài, chu kỳ 160 ngày không lặp mặc định, 9 tranh trong 9 ngày, ngày biên 1800–2199, ngày trước 1970, năm nhuận, dữ liệu sai, đổi tay 160 câu không lặp.
+- Chromium/Playwright: chạy lại đủ 6 bộ test V1.0–V2.0.1 và bộ mới V2.0.2, đều đạt. Bộ mới ở 320, 390, 1440 px: thêm thẻ đúng ngày, 160 câu và 9 tranh qua thao tác đổi, ngày hiện tại không đổi khi đổi câu, không ghi localStorage khi xem, 160 câu không tràn ngang, nút bật/tắt giữ qua tải lại offline, chọn dark mode, artwork decode đúng 768×768 pixel và nằm trong cache, thao tác khi mất mạng, không request origin ngoài hoặc lỗi JS.
+- 9 minh họa gốc từ công cụ tạo ảnh, nén chung 1 WebP 143.864 byte; chỉ lấy dữ liệu trong gói nguồn khi chạy. Kiểm tra ảnh chụp giao diện 390px (sáng/tối) và 1440px; nội dung nằm dưới tờ lịch ngày, nút nhanh vẫn ngay bên dưới.
+- Nâng cấp thử V2.0.1 → V2.0.2: đạt, worker/cache đúng version, giữ dữ liệu sổ lịch và hồ sơ theo byte, theme, cache/key giả lập MyPDF. Lập lá số, decode tranh và đổi câu offline thành công. Các file lõi lịch, ngày tốt, lịch cá nhân, bản mệnh, an sao, thư viện, icon không đổi.
+- Giới hạn: bộ 160 câu/9 tranh được đóng gói, không tạo tranh/câu mới theo thời gian thực; câu mặc định lặp sau 160 ngày và tranh lặp theo vòng 9. Đổi câu chỉ trong phiên. Các câu dân gian là cách nói quen thuộc, không xác minh tác giả riêng và không phải lời tiên đoán. Kiểm thử màn hình mô phỏng Chromium, chưa thử iPhone/Safari thật hoặc triển khai Pages của người dùng.
+
+## Kết quả cập nhật giao diện V2.0.1 (lịch sử)
 - So sánh byte-for-byte với gói Full Source V2.0: các lõi lịch/ngày tốt, lịch lặp, hồ sơ bản mệnh, storage, engine Tử Vi, dữ liệu sao, toàn bộ thư viện và icon không thay đổi. Thay đổi là app shell, CSS màn hình, bố cục/điều hướng, nút quay lại lá số, metadata màu và version cache. Không thay schema/localStorage hoặc đường dẫn app.
 - Node.js: chạy lại đủ 50/50 test lõi cũ, tất cả đạt. Chromium/Playwright: chạy lại toàn bộ 5 bộ test trình duyệt V1.0–V2.0, tất cả đạt.
 - Bộ test giao diện mới tại 320, 390, 430, 768 và 1440 px: 5/5 kích thước đạt, 6 mục điều hướng điện thoại, vùng chạm mỗi tab >=44×44 px, hiển thị title và offline, bảng giờ/xuất hành qua lối tắt, thêm sự kiện đúng ngày đang xem, ngày/tháng/năm, ngày tốt, sổ lịch, hồ sơ, Tử Vi, nút quay lại lưới và danh sách đủ sao, đổi lịch/cài đặt, theme tối, tải CSS mới khi reload offline; không tràn ngang qua các luồng test, không request ra origin bên ngoài, không lỗi JavaScript.
