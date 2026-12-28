@@ -1,4 +1,4 @@
-# MyLịch Pro – Zero Cost V1.1
+# MyLịch Pro – Zero Cost V1.2
 Lịch vạn niên Việt Nam, một PWA độc lập với MyPDF Pro. Biết tuốt × ChatGPT.
 
 ## Chức năng
@@ -10,7 +10,18 @@ Lịch vạn niên Việt Nam, một PWA độc lập với MyPDF Pro. Biết tu
 - Sáng/tối/theo hệ thống, PWA, offline sau lần tải và kích hoạt service worker thành công.
 - Tất cả thư viện, biểu tượng, CSS, JavaScript nằm cùng dự án. Không backend, API, quảng cáo, analytics, tài khoản, CDN hoặc font tải mạng.
 
-## Mới trong V1.1 – Tra cứu ngày tốt
+## Mới trong V1.2 – Sổ lịch cá nhân
+- Mở **Sổ lịch** (điện thoại) hoặc **Sổ lịch cá nhân** (máy tính). Có thể thêm sự kiện từ lịch ngày/tháng và tìm các ngày có dấu tím.
+- Sáu nhóm: sinh nhật, ngày giỗ, kỷ niệm, lịch hẹn, ghi chú và khác. Mỗi sự kiện có tên, ngày, loại và ghi chú tùy chọn. Chọn ngày âm (bao gồm tháng nhuận) hoặc dương, lặp một lần hoặc hằng năm. Khi chọn ngày giỗ mới, mặc định lịch âm và lặp hằng năm; có thể sửa tùy ý.
+- Danh sách đếm ngược, sự kiện hôm nay, sắp tới (sau hôm nay), đã qua/không có lần tới; tìm theo tên hoặc nội dung, lọc loại, sửa, xóa có xác nhận. Sự kiện lặp được đối chiếu từng năm bằng lõi lịch Việt Nam theo UTC+7.
+- **Ngày thiếu:** chọn dùng ngày cuối tháng (30 âm → 29 nếu tháng thiếu; 29/2 → 28/2 nếu năm không nhuận) hoặc bỏ qua năm thiếu ngày. **Tháng nhuận:** nếu năm không có tháng nhuận tương ứng, chọn dùng tháng thường cùng số hoặc bỏ qua năm đó. Khi cần điều chỉnh, ứng dụng hiển thị quy ước đã áp dụng. Ngày gốc vẫn giữ nguyên.
+- Tối đa 500 sự kiện, tên 120 ký tự, ghi chú 2.000 ký tự; phạm vi ngày dương 1800–2199. Ngày gốc phải hợp lệ.
+- Dữ liệu nằm trong localStorage theo đường dẫn ứng dụng, không gửi đến máy chủ. Không mã hóa dữ liệu trong trình duyệt; các script cùng origin có thể đọc localStorage, nên tránh ghi mật khẩu và thông tin nhạy cảm.
+- **Sao lưu & khôi phục:** xuất JSON, lưu vào thiết bị (hoặc tự chuyển qua thiết bị khác). Chọn JSON để xem số sự kiện/mã trùng và chọn Gộp (giữ bản hiện có khi trùng ID) hoặc Thay thế toàn bộ (có xác nhận). Tệp lỗi không được nhập. Tệp tối đa 8 MB; bản sao lưu chứa văn bản đọc được.
+- Đếm ngược chỉ xuất hiện trong ứng dụng, chưa có nhắc lịch nền/push notification, tài khoản hoặc đồng bộ đám mây. iOS/trình duyệt có thể thu hồi dữ liệu, nên xuất bản sao lưu định kỳ và trước khi xóa dữ liệu web hoặc đổi đường dẫn/thiết bị.
+- Trên điện thoại, mục **Thêm** chứa Đổi ngày và Cài đặt; máy tính giữ các mục riêng trong thanh bên.
+
+## V1.1 – Tra cứu ngày tốt
 - Vào tab **Ngày tốt** (desktop: **Tra cứu ngày tốt**), chọn một trong 8 nhóm công việc, chọn ngày bắt đầu và kết thúc, nhấn Tra cứu.
 - Khoảng tra cứu nhanh: 30 ngày tới, tháng đang xem, 90 ngày tới; hoặc tự chọn tối đa 366 ngày. Có thể mở ngay từ lịch ngày hoặc lịch tháng.
 - Ba nhóm kết quả: Phù hợp, Cân nhắc, Không khớp; xem tất cả ngày, sắp xếp theo thời gian hoặc nhóm phù hợp, hiển thị thêm kết quả. Mỗi ngày cho thấy âm lịch, Can Chi, trực, hoàng/hắc đạo, lý do và giờ.
@@ -40,12 +51,12 @@ Bảng ưu tiên của 5 nhóm đầu kế thừa `GOOD_CONSTRUCTIONS_FOR_ACTIVI
 
 Tam nương áp dụng các ngày âm 3, 7, 13, 18, 22, 27; Nguyệt kỵ áp dụng ngày 5, 14, 23. Quy ước này áp dụng cả tháng nhuận. Một số tài liệu và trường phái có cách khác nhau. Tham khảo: *100 điều nên biết về phong tục Việt Nam*, phần "Những ngày tốt xấu": https://medialib.qlgd.edu.vn/Uploads/THU_VIEN/shn/2/2016/UserFiles/SachMoi.Net-100-dieu-nen-biet-ve-phong-tuc-viet-nam-f7dacc99-1b63-415b-8252-9f3cba99882c.pdf#page=140
 
-## Cập nhật từ V1.0 đang chạy
-1. Sao lưu V1.0 (tạo tag hoặc tải ZIP từ GitHub).
-2. Dùng gói **V1.1 Update**; giải nén và chép đè nội dung bên trong thư mục MyLich vào đúng thư mục dự án cũ. Gói cập nhật chỉ chứa các file thay đổi hoặc thêm mới; các thư viện MIT, icon, manifest và file V1.0 khác giữ nguyên.
-3. Upload các file thay đổi/thêm mới vào đúng vị trí, commit main. Không tạo repo mới hoặc thay đổi URL. Nếu dùng **Full Source**, có thể chép đè toàn bộ nội dung.
-4. Chờ GitHub Pages triển khai. Mở app bằng Internet, tải lại và chờ cập nhật. Nếu lần đầu còn V1.0, đóng hẳn ứng dụng rồi mở lại/tải lại lần nữa để worker mới tiếp quản. Vào Cài đặt kiểm tra V1.1 và trạng thái ngoại tuyến.
-5. Bật chế độ máy bay, mở tab Ngày tốt và tra cứu thử một khoảng ngày. Không cần cài lại PWA trừ khi trình duyệt không cập nhật được; không xóa cache chung của origin.
+## Cập nhật từ V1.1 đang chạy
+1. Sao lưu V1.1 (tạo tag hoặc tải ZIP từ GitHub).
+2. Dùng gói **V1.2 Update**; giải nén và chép đè nội dung bên trong thư mục MyLich vào đúng thư mục dự án cũ. Gói cập nhật chỉ chứa các file thay đổi hoặc thêm mới; thư viện MIT, icon, manifest và các file không đổi giữ nguyên.
+3. Upload các file vào đúng vị trí, commit main. Không tạo repo mới, đổi URL hay upload file ZIP lên Pages. Nếu dùng **Full Source**, có thể chép đè toàn bộ nội dung.
+4. Chờ GitHub Pages triển khai. Mở app bằng Internet, tải lại; nếu vẫn hiện V1.1, đóng hẳn ứng dụng rồi mở lại/tải lại lần nữa để worker mới tiếp quản. Vào Cài đặt kiểm tra V1.2 và trạng thái ngoại tuyến.
+5. Thêm một sự kiện thử, xuất JSON, bật chế độ máy bay và mở lại Sổ lịch. Không cần cài lại PWA hoặc xóa dữ liệu web; sao lưu sự kiện trước khi cân nhắc xóa dữ liệu.
 
 ## Chạy thử trên Windows/PC
 1. Giải nén ZIP; mở thư mục **MyLich** chứa index.html, sw.js, manifest.webmanifest.
@@ -80,8 +91,8 @@ Tài liệu GitHub: https://docs.github.com/en/pages/getting-started-with-github
 1. Mở URL HTTPS bằng Safari (không phải trình duyệt trong Facebook/Zalo).
 2. Chạm Chia sẻ → Thêm vào MH chính / Add to Home Screen → bật Mở dưới dạng ứng dụng web (Open as Web App) nếu có → Thêm.
 3. Mở icon MyLịch Pro trên màn hình chính, chờ ứng dụng tải đầy đủ. Vào Cài đặt kiểm tra “Bộ nhớ đệm đã sẵn sàng”.
-4. Bật chế độ máy bay (tắt cả Wi-Fi), mở lại icon và thử lịch ngày, tháng, năm, chuyển đổi, tra cứu ngày tốt.
-5. iOS có thể thu hồi cache khi thiếu bộ nhớ hoặc sau khi xóa dữ liệu Safari. Nếu gặp lỗi, mở lại có mạng. Chỉ cần lưu cache lần đầu, không cần mạng cho các chức năng chính.
+4. Bật chế độ máy bay (tắt cả Wi-Fi), mở lại icon và thử lịch ngày, tháng, năm, chuyển đổi, tra cứu ngày tốt và sổ lịch cá nhân.
+5. iOS có thể thu hồi cache khi thiếu bộ nhớ hoặc sau khi xóa dữ liệu Safari. Nếu gặp lỗi, mở lại có mạng. Chỉ cần lưu cache lần đầu, không cần mạng cho các chức năng chính. Sự kiện cá nhân có thể mất khi trình duyệt thu hồi dữ liệu; khôi phục từ tệp JSON đã lưu.
 
 Tài liệu Apple: https://support.apple.com/en-my/guide/iphone/iphea86e5236/ios
 
@@ -95,13 +106,16 @@ js/departure.js              Quy tắc giờ xuất hành riêng
 js/holidays.js                Danh sách ngày lễ
 js/good-days.js               Bộ quy tắc tra cứu ngày theo công việc
 js/good-days-view.js          Giao diện, bộ lọc và trạng thái phiên
+js/personal-events.js         Kiểm tra dữ liệu, lịch lặp, đếm ngược
+js/personal-storage.js        Lưu cục bộ, sao lưu và khôi phục
+js/personal-view.js           Sổ lịch, hội thoại sự kiện và dấu lịch
 libs/vnlunar/                vnLunar 1.0.7, MIT + bản quyền
 icons/                       180/192/512 + maskable
 manifest.webmanifest         Cấu hình PWA độc lập
 sw.js                         Cache offline theo scope/version
 tests/                        Kiểm thử lõi, kiểm thử trình duyệt
 ```
-Mở rộng: thêm module riêng cho tử vi/bát tự/thần số học; sử dụng adapter ngày thay vì sửa thư viện. Các tính năng này **chưa có trong V1.1**.
+Mở rộng: thêm module riêng cho tử vi/bát tự/thần số học; sử dụng adapter ngày thay vì sửa thư viện. Các tính năng này **chưa có trong V1.2**.
 
 ## Nguồn & quy ước
 - @min98/vnlunar 1.0.7 từ npm: https://www.npmjs.com/package/@min98/vnlunar
@@ -118,7 +132,7 @@ Mở rộng: thêm module riêng cho tử vi/bát tự/thần số học; sử d
 ```sh
 npm test
 ```
-17 nhóm kiểm thử (8 của V1.0, 9 nhóm mới) gồm mốc ngày 28/12/2026, mốc Tết và tháng nhuận, bảng lịch 10–11/2026, xử lý ngày sai, múi giờ, công thức Lục Nhâm, ngày lễ/lưới tháng, và kiểm tra đổi đi-về toàn bộ 146.097 ngày dương từ 1800 đến 2199; 8 nhóm công việc, ngày kiêng, lục xung, giới hạn 366 ngày, lọc/sắp xếp và phân loại không mâu thuẫn.
+28 nhóm kiểm thử (8 của V1.0, 9 của V1.1, 11 của V1.2) gồm mốc ngày 28/12/2026, mốc Tết và tháng nhuận, bảng lịch 10–11/2026, xử lý ngày sai, múi giờ, công thức Lục Nhâm, ngày lễ/lưới tháng, và kiểm tra đổi đi-về toàn bộ 146.097 ngày dương từ 1800 đến 2199; 8 nhóm công việc, ngày kiêng, lục xung, giới hạn 366 ngày, lọc/sắp xếp và phân loại không mâu thuẫn. V1.2 kiểm tra lịch lặp âm/dương, ngày thiếu, tháng nhuận, năm biên, tính đếm ngược, giới hạn dữ liệu, JSON, bộ nhớ lỗi và khôi phục.
 
 ### Trình duyệt tùy chọn (chỉ dành cho phát triển)
 Chạy web server ở localhost:8080 trước; một cửa sổ terminal khác:
@@ -129,16 +143,16 @@ npm run test:ui
 ```
 Có thể đặt BASE_URL và CHROMIUM_PATH để dùng server và Chromium khác. App khi triển khai Pages **không** cần các công cụ kiểm thử này, không tải node_modules lên.
 
-### Kiểm tra nâng cấp cache V1.0 → V1.1 tùy chọn
-Giải nén bản V1.0 trong thư mục riêng, đã cài Playwright như trên. Trên PowerShell:
+### Kiểm tra nâng cấp cache V1.1 → V1.2 tùy chọn
+Giải nén bản V1.1 trong thư mục riêng, đã cài Playwright như trên. Trên PowerShell:
 ```powershell
-$env:V1_PATH = "C:\duong-dan\MyLich-V1.0"
+$env:V11_PATH = "C:\duong-dan\MyLich-V1.1"
 npm run test:upgrade
 ```
-Trên Linux/macOS: `V1_PATH=/path/to/MyLich-V1.0 npm run test:upgrade`. Test tự khởi động máy chủ cục bộ, nạp ứng dụng cũ, thay mã nguồn V1.1, kiểm tra worker mới, cache ứng dụng khác và tra cứu offline.
+Trên Linux/macOS: `V11_PATH=/path/to/MyLich-V1.1 npm run test:upgrade`. Test tự khởi động máy chủ cục bộ, nạp ứng dụng cũ, thay mã nguồn V1.2, kiểm tra worker mới, cache và localStorage không liên quan, giữ theme, tra cứu và lưu sự kiện offline.
  
-### Nâng cấp V1.1 → phiên bản sau
+### Nâng cấp V1.2 → phiên bản sau
 - Sao lưu mã nguồn cũ. Sửa module tương ứng. Chạy test rồi cập nhật VERSION trong sw.js và version trong package.json.
 - Nếu thêm file được import khi offline, thêm vào ASSETS trong sw.js. Commit và kiểm tra lại Pages.
 - Service worker cài cache mới trước khi kích hoạt; chỉ xóa cache cũ đúng scope MyLịch.
-- Nếu đang dùng phiên bản cũ, thử đóng/mở app khi có mạng và reload. Xóa dữ liệu ứng dụng là phương án cuối.
+- Nếu đang dùng phiên bản cũ, thử đóng/mở app khi có mạng và reload. Xóa dữ liệu ứng dụng là phương án cuối; phải xuất bản sao lưu JSON trước.

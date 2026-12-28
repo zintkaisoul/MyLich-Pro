@@ -28,7 +28,7 @@ const launch=()=>chromium.launch({...(process.env.CHROMIUM_PATH?{executablePath:
  await p.locator('[data-good-preset="month"]').click();assert.equal(await p.locator('#good-start').inputValue(),'2026-12-01');assert.equal(await p.locator('#good-end').inputValue(),'2026-12-31');
  console.log('PASS V1.1 age, weekend, activity, validation and preset controls');
  await p.locator('#theme-toggle').click();assert.equal(await p.locator('html').getAttribute('data-theme'),'dark');await p.locator('.good-submit').click();if(process.env.PREVIEW_DIR)await p.screenshot({path:process.env.PREVIEW_DIR+'/good-dark.png'});
- const cacheKeys=await p.evaluate(()=>caches.keys());assert.ok(cacheKeys.some(k=>k.endsWith('1.1.0')));
+ const cacheKeys=await p.evaluate(()=>caches.keys());assert.ok(cacheKeys.some(k=>k.endsWith('1.2.0')));
  await ctx.setOffline(true);await p.reload();await p.locator('#good-form').waitFor();await p.locator('#good-start').fill('2026-12-28');await p.locator('#good-end').fill('2027-01-26');await p.locator('.good-submit').click();assert.equal(await p.locator('[data-good-filter=preferred] strong').textContent(),'4');assert.equal(await p.locator('html').getAttribute('data-theme'),'dark');
  assert.deepEqual(errors,[]);assert.deepEqual(external,[]);console.log('PASS V1.1 dark mode, offline reload + actual search, no external requests or JS errors');await ctx.close();
  for(const w of [320,390]){

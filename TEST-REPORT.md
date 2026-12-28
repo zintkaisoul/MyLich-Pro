@@ -1,10 +1,14 @@
-# Báo cáo kiểm thử V1.1
+# Báo cáo kiểm thử V1.2
 Ngày kiểm thử: 28/12/2026.
-- Node.js 24: 17/17 nhóm test đạt (8 nhóm hồi quy V1.0 + 9 nhóm V1.1), gồm 146.097/146.097 ngày chuyển đổi âm-dương-âm hai chiều theo bảng thư viện. Đối chiếu mốc tham khảo độc lập; không đồng nghĩa đã xác minh thiên văn từng ngày với nguồn độc lập.
+- Node.js 24: 28/28 nhóm test đạt (8 nhóm hồi quy V1.0 + 9 nhóm V1.1 + 11 nhóm V1.2), gồm 146.097/146.097 ngày chuyển đổi âm-dương-âm hai chiều theo bảng thư viện. Đối chiếu mốc tham khảo độc lập; không đồng nghĩa đã xác minh thiên văn từng ngày với nguồn độc lập.
 - Chromium 158, Playwright: tải app ở đường dẫn con /MyLich/, chọn ngày, chuyển ngày, lọc giờ, lịch tháng/năm, đổi ngày thuận/nghịch và từ chối tháng nhuận sai, lưu dark mode qua reload, tải lại và điều hướng ở chế độ offline đều đạt.
 - V1.1: 8 loại công việc, 3 mức kết quả, bộ lọc Tam nương/Nguyệt kỵ, cuối tuần, lục xung theo năm âm, khoảng 1–366 ngày, giao của giờ hoàng đạo và Lục Nhâm; ngày nhuận và biên 1800/2199; phân loại toàn bộ 8 nhóm trên 365 ngày năm 2026.
 - Playwright V1.1: tra cứu khoảng tùy chỉnh, phân nhóm, sắp xếp, hiện thêm, mở lịch ngày rồi quay lại giữ bộ lọc; năm sinh, cuối tuần, chọn công việc, ngày kết thúc sai, khoảng quá dài, preset tháng, dark mode; tải lại và tra cứu trong chế độ offline. Kiểm tra màn hình desktop 1440 × 1000, mobile 320 × 844 và 390 × 844, không tràn ngang ở các luồng chính.
-- Kiểm thử nâng cấp thật trên máy chủ cục bộ: cài V1.0, đổi nguồn sang V1.1, đợi controller mới, reload; cache V1.0 được loại, cache giả lập của MyPDF còn nguyên, V1.1 tra cứu offline thành công.
+- V1.2: kiểm tra sự kiện một lần và lặp hằng năm âm/dương; ngày 30 âm tháng thiếu, 29/2 năm không nhuận, tháng nhuận, biên năm, đếm ngược, kiểm tra schema và giới hạn dữ liệu, sao lưu, khôi phục, lỗi bộ nhớ và key theo scope.
+- Playwright V1.2: thêm ngày giỗ và lịch hẹn; sửa/xóa và hủy xóa; đối chiếu ngày âm/dương; dấu lịch tháng/ngày và giỗ lặp năm sau; tìm tên/ghi chú, lọc loại; ghi chú chứa HTML chỉ hiển thị văn bản; tải thật JSON, nhập lỗi không mất dữ liệu, gộp/giữ mã trùng và thay thế; reload offline giữ dữ liệu, tạo sự kiện mới offline; chế độ tối.
+- Mobile mô phỏng 320 và 390 px: sổ lịch, form, ngày sinh nhật 29/2 lặp hằng năm, lưu sự kiện, menu Thêm, Đổi ngày/Cài đặt, không tràn ngang.
+- Kiểm thử nâng cấp thật trên máy chủ cục bộ: cài V1.1, đổi nguồn sang V1.2, đợi controller mới, reload; cache V1.1 được loại, cache và key localStorage giả lập của MyPDF còn nguyên, giữ theme tối, tra cứu và tạo/lưu lại sự kiện offline thành công.
+- Giới hạn V1.2: chưa có push notification hoặc nhắc ngoài app; localStorage và JSON không mã hóa, dữ liệu có thể bị trình duyệt thu hồi, cần sao lưu định kỳ.
 - Theo dõi request thực tế trong các luồng trên: không có request đến origin bên ngoài; không có lỗi JavaScript.
 - Kiểm tra viewport desktop 1440 × 1000 và mobile 390 × 844 (mô phỏng): lịch ngày/tháng/năm không tràn ngang. Đã kiểm tra hình chụp giao diện desktop và mobile.
 - Chưa có kiểm thử trực tiếp trên iPhone/Safari thật; cần người dùng thử thao tác Add to Home Screen, cache, cảm ứng, hiển thị và cập nhật bản mới.
