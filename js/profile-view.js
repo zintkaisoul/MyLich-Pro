@@ -2,6 +2,7 @@ import {MIN_DATE,MAX_DATE,MIN_YEAR,MAX_YEAR,validDate,lunarDate,lunarLabel,today
 import {computeProfile,validateProfile,dateFromInput,BRANCHES,branchPeriod,PROFILE_LIMIT,NAME_LIMIT,PROFILE_BACKUP_LIMIT} from './birth-profile.js';
 import {escapeHtml as esc,newEventId} from './personal-events.js';
 let active=null,preview=null,backup=null;
+export const getProfileForTuvi=()=>preview?.profile||null;
 const sexLabel={male:'Nam',female:'Nữ',unspecified:'Không chọn'};
 const fmt=s=>s.split('-').reverse().join('/');
 const opt=(id,text,val)=>'<option value="'+id+'" '+(String(val)===String(id)?'selected':'')+'>'+text+'</option>';
@@ -12,7 +13,7 @@ function resultHtml(r){
  return `<section class="birth-hero">
  <div class="birth-hero-top"><div><span class="birth-kicker">Năm sinh âm lịch · ${r.year}</span><h2>${esc(p.name)||'Hồ sơ chưa đặt tên'}</h2><p>${fmt(p.birthDate)} dương · ${lunarLabel(r.lunar)} âm</p></div><div class="birth-animal"><strong>${r.chi}</strong><span>${r.animal}</span></div></div>
  <div class="birth-hero-bottom"><div><small>Tuổi Can Chi</small><strong>${r.yearCanChi}</strong><span>${r.yinYang}</span></div><div><small>Mệnh nạp âm năm</small><strong>${r.nayin.name}</strong><span>Hành ${r.nayin.element}</span></div></div>
- </section>
+ </section><button type="button" class="btn primary" data-action="profile-tuvi">Lập lá số Tử Vi →</button>
  <section class="panel birth-card"><h2>Can Chi ngày sinh</h2><div class="birth-facts">${field('Năm âm lịch',r.yearCanChi)}${field('Tháng âm lịch',r.monthCanChi)}${field('Ngày',r.dayCanChi)}${field('Giờ',r.hour?r.hour.canChi:'Chưa biết')}${field('Hành của Thiên Can',r.canElement)}${field('Hành của Địa Chi',r.chiElement)}</div>
  <p class="note">${r.hour?(p.timeMode==='exact'?'Giờ sinh '+p.time+' · ':'Giờ địa chi · ')+r.hour.period+' (UTC+7).':'Không xác định giờ sinh.'} Can Chi tháng tính theo tháng âm, giờ Tý dùng Can của ngày đang nhập, kể cả 23:00. Đây không phải tứ trụ Bát tự tính theo tiết khí.</p></section>
  <section class="panel birth-card"><h2>Cung phi Bát Trạch</h2><p class="note">Khác với mệnh nạp âm; tính theo năm âm lịch và lựa chọn Nam/Nữ trong hệ quy tắc.</p>

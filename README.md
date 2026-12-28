@@ -1,4 +1,4 @@
-# MyLịch Pro – Zero Cost V1.3
+# MyLịch Pro – Zero Cost V2.0
 Lịch vạn niên Việt Nam, một PWA độc lập với MyPDF Pro. Biết tuốt × ChatGPT.
 
 ## Chức năng
@@ -10,7 +10,21 @@ Lịch vạn niên Việt Nam, một PWA độc lập với MyPDF Pro. Biết tu
 - Sáng/tối/theo hệ thống, PWA, offline sau lần tải và kích hoạt service worker thành công.
 - Tất cả thư viện, biểu tượng, CSS, JavaScript nằm cùng dự án. Không backend, API, quảng cáo, analytics, tài khoản, CDN hoặc font tải mạng.
 
-## Mới trong V1.3 – Hồ sơ bản mệnh
+## Mới trong V2.0 – Tử Vi Đẩu Số
+- Mở **Tử Vi Đẩu Số** ở thanh bên máy tính hoặc **Thêm → Tử Vi Đẩu Số** trên điện thoại. Chọn hồ sơ V1.3 đã lưu hoặc nhập thông tin mới; có thể nhấn **Lập lá số Tử Vi** ngay trong kết quả hồ sơ bản mệnh. Không bắt buộc tên thật.
+- Nhập ngày dương hoặc âm (gồm tháng nhuận), chọn Nam/Nữ theo phương pháp truyền thống, giờ sinh chính xác hoặc giờ địa chi. Nếu hồ sơ chưa có giờ sinh hoặc đang chọn Cả Nam/Nữ thì cần bổ sung ở màn hình Tử Vi; không tự giả định. Việc lập lá số không sửa hồ sơ đã lưu.
+- Nhấn **Lập lá số**: an Mệnh, Thân, 12 cung, Ngũ hành cục, 109 sao nguyên cục (gồm 14 chính tinh, Lục Cát/Lục Sát, Tứ Hóa năm sinh, ba vòng Thái Tuế, Bác Sĩ, Tràng Sinh và các phụ tinh), Tuần, Triệt, Mệnh chủ/Thân chủ, nạp âm và sinh khắc Mệnh–Cục. Hiển thị độ sáng M/V/Đ/B/H ở những sao có bảng dữ liệu nguồn.
+- Lưới 12 cung ưu tiên chính tinh/sao tiêu biểu để đọc trên màn hình nhỏ; chạm vào từng cung để đọc đủ sao, chi tiết, tam hợp và xung chiếu. Chế độ **Danh sách đủ sao** hiển thị toàn bộ 109 sao. **In / lưu PDF** gọi hộp thoại in của trình duyệt, với bố cục riêng gồm 12 cung và toàn bộ sao, khổ A4. Có thể chọn lưu PDF nếu hệ điều hành hỗ trợ.
+- Chọn năm âm lịch xem (mặc định năm âm hiện tại, hoặc năm sinh nếu sinh trong tương lai). Hiển thị Can Chi năm, tuổi mụ, cung đại hạn 10 năm, cung tiểu hạn, bảng đại hạn cả 12 cung. Nếu chưa tới tuổi bắt đầu đại hạn hoặc đã vượt 12 đại hạn, không tô cung đại hạn. **Chỉ xác định vị trí đại/tiểu hạn**, chưa an hệ sao lưu niên, chưa luận đoán vận hạn, chưa có Bát tự hay thần số học.
+- Toàn bộ an sao chạy bằng JavaScript thuần tại máy, không API, không AI, không CDN. Không lưu lá số, thông tin nhập mới hoặc năm xem vào bộ nhớ bền vững; chỉ tồn tại trong phiên. Muốn giữ thông tin sinh, dùng chức năng lưu/backup hồ sơ V1.3. Bản in/PDF và JSON có thể chứa dữ liệu riêng tư; ứng dụng không mã hóa chúng. Không đưa dữ liệu thật lên GitHub.
+
+### Quy ước và nguồn Tử Vi
+- Lịch Việt Nam UTC+7, phạm vi ngày dương 1800–2199; năm lấy theo Tết âm lịch, không theo Lập Xuân. Tháng nhuận dùng số tháng âm gốc (không chia nửa đầu/nửa cuối tháng). Giờ Tý dùng ngày dân sự đã nhập cho cả 23h và 0h; không tự chuyển ngày, không hiệu chỉnh giờ mặt trời hoặc múi giờ nơi sinh. Trường phái dùng quy ước khác có thể cho lá số khác.
+- Quy tắc an sao chuyển từ **lasotuvi 0.1.2** của doanguyen (MIT) sang JS, giữ giấy phép tại `libs/lasotuvi/LICENSE`, dữ liệu sao tại `libs/lasotuvi/star-data.js`, không phụ thuộc Python khi chạy app. Nguồn: https://github.com/doanguyen/lasotuvi ; bản đối chiếu: https://pypi.org/project/lasotuvi/0.1.2/ .
+- Đối chiếu 136 lá số tổng hợp từ bản Python nguyên gốc: vị trí 107 sao, Mệnh/Thân, Cục, Tuần/Triệt, đại hạn và tiểu hạn đều khớp. Hai sao Thai/Dưỡng được chủ động sửa về thứ tự Tuyệt → Thai → Dưỡng trong vòng Tràng Sinh (upstream đảo hai sao). Hai mục Quan Phù/Quan Phủ được phân biệt theo vòng. Độ sáng sao chỉ hiện nếu bảng nguồn có dữ liệu (ví dụ Thiên Phủ không có bảng độ sáng trong bản nguồn). Mệnh chủ tra theo địa chi cung Mệnh, Thân chủ theo chi năm sinh.
+- Mọi quy tắc là hệ thống văn hóa truyền thống, không có giá trị dự báo khoa học. Kiểm thử xác nhận phép an sao và xử lý phần mềm; không xác nhận sự kiện, tài vận, sức khỏe, tính cách hoặc tương lai của người dùng.
+
+## V1.3 – Hồ sơ bản mệnh
 - Máy tính: chọn **Hồ sơ bản mệnh** trên thanh bên. Điện thoại: chọn **Thêm → Hồ sơ bản mệnh**.
 - Nhập tên/biệt danh (tùy chọn), ngày sinh dương hoặc âm (cho phép tháng nhuận), giờ sinh chính xác, giờ địa chi hoặc không biết. Chọn Nam, Nữ hoặc Cả Nam/Nữ cho hệ tính cung phi. Khi đổi loại lịch, ngày hợp lệ được chuyển đổi; ngày âm sai/tháng nhuận không tồn tại được báo lỗi.
 - Nhấn **Tra cứu** để tính trong bộ nhớ phiên, không ghi hồ sơ. Chọn **Lưu hồ sơ** để ghi dữ liệu vào bộ nhớ cục bộ. Tối đa 50 hồ sơ; tên tối đa 100 ký tự. Mở, sửa, xóa có xác nhận; có mở nhanh hồ sơ trên điện thoại.
@@ -18,7 +32,7 @@ Lịch vạn niên Việt Nam, một PWA độc lập với MyPDF Pro. Biết tu
 - Nút **Tra ngày tốt theo năm sinh** lấy năm sinh âm lịch đã quy đổi, chuyển sang bộ lọc địa chi lục xung của V1.1 trong phiên. Không chuyển tên/ngày/giờ vào bộ lọc.
 - Mã nguồn tính toán hoàn toàn tại máy, không gọi API. Lưu dữ liệu riêng theo scope, không ảnh hưởng key sự kiện V1.2. Tệp **MyLich_BanMenh_YYYY-MM-DD.json** là bản sao lưu riêng cho hồ sơ (tệp sổ lịch V1.2 vẫn xuất riêng). Gộp giữ bản đang có khi trùng ID hoặc Thay thế sau xác nhận. Giới hạn 1 MB, kiểm tra schema, số hồ sơ, trùng mã, ngày/giờ.
 - Không mặc định lưu thông tin đã tra cứu; không yêu cầu tên thật, giấy tờ hoặc tài khoản. Dữ liệu localStorage và JSON không mã hóa, script cùng origin có thể đọc bộ nhớ; đừng nhập thông tin nhạy cảm, giữ bản sao lưu riêng tư. Trình duyệt/iOS có thể thu hồi bộ nhớ hoặc xóa khi đổi địa chỉ ứng dụng.
-- **Chưa lập lá số tử vi hay Bát tự, chưa phân tích thần số học.** Profile lưu ngày dương chuẩn ISO, loại lịch nhập, lựa chọn theo hệ cung phi, kiểu giờ và giá trị giờ để module tương lai có thể tái sử dụng. Chưa hỗ trợ nơi sinh/múi giờ ngoài UTC+7 hoặc hiệu chỉnh giờ mặt trời.
+- **Lá số Tử Vi nay có ở V2.0; chưa có Bát tự hay thần số học.** Profile lưu ngày dương chuẩn ISO, loại lịch nhập, lựa chọn theo hệ cung phi, kiểu giờ và giá trị giờ để module Tử Vi tái sử dụng. Chưa hỗ trợ nơi sinh/múi giờ ngoài UTC+7 hoặc hiệu chỉnh giờ mặt trời.
 
 ### Quy ước bản mệnh
 - Năm tính theo **Tết âm lịch** của lịch Việt Nam UTC+7, áp dụng nhất quán cho Can Chi/nạp âm/cung phi. Cung phi theo phương pháp tra năm sinh âm lịch. Một số trường phái Bát Trạch/Bát tự dùng Lập Xuân; kết quả có thể khác ở khoảng giữa hai mốc. Tháng Can Chi ở đây theo tháng âm, không phải tháng tiết khí. Giờ Tý (23:00–01:00) dùng Can Chi ngày dương đang nhập cho cả hai đầu; không tự đổi sang ngày hôm sau ở 23:00.
@@ -73,12 +87,12 @@ Bảng ưu tiên của 5 nhóm đầu kế thừa `GOOD_CONSTRUCTIONS_FOR_ACTIVI
 
 Tam nương áp dụng các ngày âm 3, 7, 13, 18, 22, 27; Nguyệt kỵ áp dụng ngày 5, 14, 23. Quy ước này áp dụng cả tháng nhuận. Một số tài liệu và trường phái có cách khác nhau. Tham khảo: *100 điều nên biết về phong tục Việt Nam*, phần "Những ngày tốt xấu": https://medialib.qlgd.edu.vn/Uploads/THU_VIEN/shn/2/2016/UserFiles/SachMoi.Net-100-dieu-nen-biet-ve-phong-tuc-viet-nam-f7dacc99-1b63-415b-8252-9f3cba99882c.pdf#page=140
 
-## Cập nhật từ V1.2 đang chạy
-1. Sao lưu V1.2 (tạo tag hoặc tải ZIP từ GitHub), xuất bản sao lưu JSON sổ lịch cá nhân.
-2. Dùng gói **V1.3 Update**; giải nén và chép đè nội dung bên trong thư mục MyLich vào đúng thư mục dự án cũ. Gói cập nhật chỉ chứa các file thay đổi hoặc thêm mới. Thư viện MIT, icon, manifest giữ nguyên.
-3. Upload các file vào đúng vị trí, commit main. Không tạo repo mới, đổi URL hay upload file ZIP lên Pages. Nếu dùng **Full Source**, có thể chép đè toàn bộ nội dung.
-4. Chờ GitHub Pages triển khai. Mở app bằng Internet, tải lại; nếu vẫn hiện V1.2, đóng hẳn ứng dụng rồi mở lại/tải lại lần nữa để worker mới tiếp quản. Vào Cài đặt kiểm tra V1.3 và trạng thái ngoại tuyến.
-5. Mở Sổ lịch kiểm tra dữ liệu cũ. Tra cứu bản mệnh, lưu thử một hồ sơ và xuất JSON, bật chế độ máy bay và mở lại. Không cần cài lại PWA hoặc xóa dữ liệu web.
+## Cập nhật từ V1.3 đang chạy
+1. Sao lưu V1.3 (tạo tag hoặc tải ZIP từ GitHub), xuất cả hai bản JSON sổ lịch và hồ sơ bản mệnh.
+2. Dùng gói **V2.0 Update**; giải nén và chép đè/ghép nội dung bên trong thư mục MyLich vào đúng thư mục dự án cũ. Gói cập nhật chỉ chứa file thay đổi/thêm mới, bao gồm thư mục mới `libs/lasotuvi/`. Giữ nguyên các file không có trong Update. Nếu dùng **Full Source**, có thể chép đè toàn bộ.
+3. Upload file vào đúng vị trí, kể cả thư mục con, commit main. Không tạo repo mới, đổi URL hay upload chính file ZIP lên Pages.
+4. Chờ GitHub Pages triển khai. Mở app bằng Internet, tải lại; nếu còn V1.3, đóng hẳn app rồi mở lại/tải lại lần nữa để worker mới tiếp quản. Vào Cài đặt kiểm tra V2.0 và trạng thái ngoại tuyến.
+5. Kiểm tra hồ sơ/sổ lịch cũ, vào Tử Vi Đẩu Số, dùng một hồ sơ và lập lá số. Bật máy bay, tắt Wi-Fi, mở lại rồi lập lại lá số. Không cần cài lại PWA hoặc xóa dữ liệu web.
 
 ## Chạy thử trên Windows/PC
 1. Giải nén ZIP; mở thư mục **MyLich** chứa index.html, sw.js, manifest.webmanifest.
@@ -113,7 +127,7 @@ Tài liệu GitHub: https://docs.github.com/en/pages/getting-started-with-github
 1. Mở URL HTTPS bằng Safari (không phải trình duyệt trong Facebook/Zalo).
 2. Chạm Chia sẻ → Thêm vào MH chính / Add to Home Screen → bật Mở dưới dạng ứng dụng web (Open as Web App) nếu có → Thêm.
 3. Mở icon MyLịch Pro trên màn hình chính, chờ ứng dụng tải đầy đủ. Vào Cài đặt kiểm tra “Bộ nhớ đệm đã sẵn sàng”.
-4. Bật chế độ máy bay (tắt cả Wi-Fi), mở lại icon và thử lịch ngày, tháng, năm, chuyển đổi, tra cứu ngày tốt, sổ lịch cá nhân và hồ sơ bản mệnh.
+4. Bật chế độ máy bay (tắt cả Wi-Fi), mở lại icon và thử lịch ngày, tháng, năm, chuyển đổi, tra cứu ngày tốt, sổ lịch cá nhân, hồ sơ bản mệnh và lập lá số Tử Vi.
 5. iOS có thể thu hồi cache khi thiếu bộ nhớ hoặc sau khi xóa dữ liệu Safari. Nếu gặp lỗi, mở lại có mạng. Chỉ cần lưu cache lần đầu, không cần mạng cho các chức năng chính. Sự kiện cá nhân có thể mất khi trình duyệt thu hồi dữ liệu; khôi phục từ tệp JSON đã lưu.
 
 Tài liệu Apple: https://support.apple.com/en-my/guide/iphone/iphea86e5236/ios
@@ -134,13 +148,16 @@ js/personal-view.js           Sổ lịch, hội thoại sự kiện và dấu l
 js/birth-profile.js           Schema và quy tắc bản mệnh thuần JS
 js/profile-store.js           Lưu/sao lưu hồ sơ riêng theo scope
 js/profile-view.js            Form, kết quả, danh sách và khôi phục hồ sơ
+js/tuvi-engine.js             Lõi an cung, an sao, đại/tiểu hạn thuần JS
+js/tuvi-view.js               Form, lá số tương tác, danh sách, bản in
+libs/lasotuvi/               Dữ liệu sao chuyển từ lasotuvi 0.1.2, MIT
 libs/vnlunar/                vnLunar 1.0.7, MIT + bản quyền
 icons/                       180/192/512 + maskable
 manifest.webmanifest         Cấu hình PWA độc lập
 sw.js                         Cache offline theo scope/version
 tests/                        Kiểm thử lõi, kiểm thử trình duyệt
 ```
-Mở rộng: thêm module riêng cho tử vi/bát tự/thần số học; sử dụng adapter ngày thay vì sửa thư viện. Các tính năng này **chưa có trong V1.3**.
+Mở rộng: thêm module riêng cho lưu niên, Bát tự, thần số học; sử dụng adapter ngày và hồ sơ hiện có thay vì sửa thư viện. Các phần mở rộng này chưa có trong V2.0.
 
 ## Nguồn & quy ước
 - @min98/vnlunar 1.0.7 từ npm: https://www.npmjs.com/package/@min98/vnlunar
@@ -157,7 +174,14 @@ Mở rộng: thêm module riêng cho tử vi/bát tự/thần số học; sử d
 ```sh
 npm test
 ```
-40 nhóm kiểm thử (8 của V1.0, 9 của V1.1, 11 của V1.2, 12 của V1.3) gồm mốc ngày 28/12/2026, mốc Tết và tháng nhuận, bảng lịch 10–11/2026, xử lý ngày sai, múi giờ, công thức Lục Nhâm, ngày lễ/lưới tháng, và kiểm tra đổi đi-về toàn bộ 146.097 ngày dương từ 1800 đến 2199; 8 nhóm công việc, ngày kiêng, lục xung, giới hạn 366 ngày, lọc/sắp xếp và phân loại không mâu thuẫn. V1.2 kiểm tra lịch lặp âm/dương, ngày thiếu, tháng nhuận, năm biên, tính đếm ngược, giới hạn dữ liệu, JSON, bộ nhớ lỗi và khôi phục. V1.3 kiểm tra Can Chi/nạp âm năm, mốc Tết, tháng nhuận, cung phi đủ năm âm 1799–2199, giờ địa chi đủ 1.440 phút, quan hệ 12 chi/ngũ hành, schema, nhập xuất và lưu bộ nhớ.
+50 nhóm kiểm thử (8 của V1.0, 9 của V1.1, 11 của V1.2, 12 của V1.3 và 10 của V2.0) gồm mốc ngày 28/12/2026, mốc Tết và tháng nhuận, bảng lịch 10–11/2026, xử lý ngày sai, múi giờ, công thức Lục Nhâm, ngày lễ/lưới tháng, và kiểm tra đổi đi-về toàn bộ 146.097 ngày dương từ 1800 đến 2199; 8 nhóm công việc, ngày kiêng, lục xung, giới hạn 366 ngày, lọc/sắp xếp và phân loại không mâu thuẫn. V1.2 kiểm tra lịch lặp âm/dương, ngày thiếu, tháng nhuận, năm biên, tính đếm ngược, giới hạn dữ liệu, JSON, bộ nhớ lỗi và khôi phục. V1.3 kiểm tra Can Chi/nạp âm năm, mốc Tết, tháng nhuận, cung phi đủ năm âm 1799–2199, giờ địa chi đủ 1.440 phút, quan hệ 12 chi/ngũ hành, schema, nhập xuất và lưu bộ nhớ. V2.0 đối chiếu 136 lá số Python trong `tests/fixtures/lasotuvi-0.1.2.json` (điều chỉnh có chủ đích Thai/Dưỡng), 109 sao không trùng, 14 chính tinh, 12 cung, Cục, Tứ Hóa, vòng sao, đại/tiểu hạn, tam phương tứ chính, 150 trường hợp ngày/Cục, tháng nhuận, giờ Tý, năm biên, độ sáng, dữ liệu thiếu/sai và không sửa hồ sơ gốc.
+
+Tùy chọn tái tạo fixtures (chỉ phát triển, cần Python và Internet để tải nguồn đúng phiên bản):
+```sh
+python -m pip install --no-deps lasotuvi==0.1.2
+python tests/generate-tuvi-fixtures.py
+npm test
+```
 
 ### Trình duyệt tùy chọn (chỉ dành cho phát triển)
 Chạy web server ở localhost:8080 trước; một cửa sổ terminal khác:
@@ -168,15 +192,15 @@ npm run test:ui
 ```
 Có thể đặt BASE_URL và CHROMIUM_PATH để dùng server và Chromium khác. App khi triển khai Pages **không** cần các công cụ kiểm thử này, không tải node_modules lên.
 
-### Kiểm tra nâng cấp cache V1.2 → V1.3 tùy chọn
-Giải nén bản V1.2 trong thư mục riêng, đã cài Playwright như trên. Trên PowerShell:
+### Kiểm tra nâng cấp cache V1.3 → V2.0 tùy chọn
+Giải nén bản V1.3 vào thư mục riêng, đã cài Playwright như trên. Trên PowerShell:
 ```powershell
-$env:V12_PATH = "C:\duong-dan\MyLich-V1.2"
+$env:V13_PATH = "C:\duong-dan\MyLich-V1.3"
 npm run test:upgrade
 ```
-Trên Linux/macOS: `V12_PATH=/path/to/MyLich-V1.2 npm run test:upgrade`. Test tự khởi động máy chủ cục bộ, nạp ứng dụng cũ, thay mã nguồn V1.3, kiểm tra worker mới, cache và localStorage không liên quan, giữ theme và dữ liệu ngày giỗ V1.2, tra cứu/lưu hồ sơ offline.
- 
-### Nâng cấp V1.3 → phiên bản sau
+Trên Linux/macOS: `V13_PATH=/path/to/MyLich-V1.3 npm run test:upgrade`. Test tự khởi động máy chủ cục bộ, nạp V1.3, thay nguồn bằng V2.0, kiểm tra worker mới, cache và localStorage không liên quan, giữ theme và sự kiện/hồ sơ cũ, lập lá số từ hồ sơ offline mà không sửa dữ liệu.
+
+### Nâng cấp V2.0 → phiên bản sau
 - Sao lưu mã nguồn cũ. Sửa module tương ứng. Chạy test rồi cập nhật VERSION trong sw.js và version trong package.json.
 - Nếu thêm file được import khi offline, thêm vào ASSETS trong sw.js. Commit và kiểm tra lại Pages.
 - Service worker cài cache mới trước khi kích hoạt; chỉ xóa cache cũ đúng scope MyLịch.

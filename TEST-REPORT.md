@@ -1,6 +1,6 @@
-# Báo cáo kiểm thử V1.3
+# Báo cáo kiểm thử V2.0
 Ngày kiểm thử: 28/12/2026.
-- Node.js 24: 40/40 nhóm test đạt (8 nhóm hồi quy V1.0 + 9 nhóm V1.1 + 11 nhóm V1.2 + 12 nhóm V1.3), gồm 146.097/146.097 ngày chuyển đổi âm-dương-âm hai chiều theo bảng thư viện. Đối chiếu mốc tham khảo độc lập; không đồng nghĩa đã xác minh thiên văn từng ngày với nguồn độc lập.
+- Node.js 24: 50/50 nhóm test đạt (8 nhóm V1.0 + 9 nhóm V1.1 + 11 nhóm V1.2 + 12 nhóm V1.3 + 10 nhóm V2.0), gồm 146.097/146.097 ngày chuyển đổi âm-dương-âm hai chiều theo bảng thư viện. Đối chiếu mốc tham khảo độc lập; không đồng nghĩa đã xác minh thiên văn từng ngày với nguồn độc lập.
 - Chromium 158, Playwright: tải app ở đường dẫn con /MyLich/, chọn ngày, chuyển ngày, lọc giờ, lịch tháng/năm, đổi ngày thuận/nghịch và từ chối tháng nhuận sai, lưu dark mode qua reload, tải lại và điều hướng ở chế độ offline đều đạt.
 - V1.1: 8 loại công việc, 3 mức kết quả, bộ lọc Tam nương/Nguyệt kỵ, cuối tuần, lục xung theo năm âm, khoảng 1–366 ngày, giao của giờ hoàng đạo và Lục Nhâm; ngày nhuận và biên 1800/2199; phân loại toàn bộ 8 nhóm trên 365 ngày năm 2026.
 - Playwright V1.1: tra cứu khoảng tùy chỉnh, phân nhóm, sắp xếp, hiện thêm, mở lịch ngày rồi quay lại giữ bộ lọc; năm sinh, cuối tuần, chọn công việc, ngày kết thúc sai, khoảng quá dài, preset tháng, dark mode; tải lại và tra cứu trong chế độ offline. Kiểm tra màn hình desktop 1440 × 1000, mobile 320 × 844 và 390 × 844, không tràn ngang ở các luồng chính.
@@ -9,8 +9,10 @@ Ngày kiểm thử: 28/12/2026.
 - Mobile mô phỏng 320 và 390 px: sổ lịch, form, ngày sinh nhật 29/2 lặp hằng năm, lưu sự kiện, menu Thêm, Đổi ngày/Cài đặt, không tràn ngang.
 - V1.3 lõi: 12 nhóm mới gồm Can Chi và nạp âm năm, ngày 09/02/2024 trước Tết và 10/02/2024 là Tết, tháng nhuận 2/2023, ngày không tồn tại, đối chiếu cung phi các mốc năm 1900–2024 (bao gồm 1990/2000, quy đổi số 5); kiểm tra tất cả năm âm 1799–2199 cho hai lựa chọn, đủ 1.440 phút giờ địa chi, đối xứng 12 chi, vòng sinh/khắc, ngày biên, schema, JSON, tách key, quota và lỗi bộ nhớ.
 - Playwright V1.3: tra cứu không gây ghi localStorage, tên chứa HTML hiển thị văn bản, đổi âm↔dương, tháng nhuận đúng/sai, lựa chọn giờ chính xác/địa chi/không biết, cung phi cả hai hoặc một, sửa/xóa/hủy xóa, mở hồ sơ, chuyển năm âm 2023 sang bộ lọc ngày tốt, tải thực JSON, từ chối tệp sổ lịch, gộp/trùng mã/thay thế, lưu/reload offline, dark mode. Mô phỏng 320 và 390 px, menu Thêm/mở nhanh hồ sơ và không tràn ngang.
-- Kiểm thử nâng cấp thật trên máy chủ cục bộ: cài V1.2, lưu thử ngày giỗ, đổi nguồn sang V1.3, đợi controller mới, reload. Cache V1.2 được loại, cache/key localStorage giả lập MyPDF và theme tối còn nguyên, ngày giỗ từ V1.2 vẫn còn, tra cứu ngày tốt và tạo/lưu hồ sơ mới ngoại tuyến thành công.
-- V1.3 chưa lập lá số tử vi hay Bát tự; chỉ tính theo Tết âm lịch, tháng âm và giờ dân sự UTC+7. Kết quả phương pháp khác (Lập Xuân/giờ Tý đổi ngày) có thể khác. Kiểm thử xác nhận công thức và xử lý dữ liệu, không xác nhận dự báo khoa học.
+- V2.0 lõi: 136 lá số tổng hợp từ lasotuvi==0.1.2 Python. Đối chiếu âm-dương, Mệnh/Thân, Cục, Tuần/Triệt, đại/tiểu hạn và vị trí 107 sao khớp; Thai và Dưỡng đổi có chủ đích về thứ tự Tuyệt → Thai → Dưỡng. Sau quy đổi hai ID tương ứng, vị trí đủ 109 sao khớp toàn bộ 136 mẫu. Kiểm tra mỗi lá số 109 sao duy nhất, 14 chính tinh, 12 cung, Tứ Hóa, 150 cặp ngày/Cục, Can cung, 4 nhóm âm dương Nam/Nữ, ngày biên, tháng nhuận, giờ Tý, tuổi mụ/hạn, tam phương tứ chính, độ sáng theo dữ liệu nguồn và dữ liệu đầu vào không hợp lệ. Không sửa hồ sơ hoặc trạng thái lá số trước.
+- V2.0 Playwright: ngày thiếu/sai và thiếu giờ/giới tính, lập 12 cung/109 sao, đổi năm xem, chọn cung, danh sách, bản in, tên chứa HTML chỉ là văn bản, đổi lịch/tháng nhuận; lập từ hồ sơ V1.3, không ghi đè hồ sơ, tải lại và lập lá số offline, dark mode. Mobile mô phỏng 320 và 390 px: điều hướng tới Tử Vi, lưới, danh sách, chọn cung, không tràn ngang. Kiểm tra hình chụp giao diện. In thật PDF từ Chromium (1 trang A4, đủ 12 cung); nút in gọi window.print, hộp thoại hệ thống được mô phỏng trong test.
+- Kiểm thử nâng cấp thật trên máy chủ cục bộ: cài V1.3, lưu sự kiện và hồ sơ, đổi nguồn sang V2.0, đợi controller mới, reload. Cache cũ được loại, cache/key localStorage giả lập MyPDF và theme tối còn nguyên; sổ lịch/hồ sơ giữ nguyên; tra ngày tốt và lập lá số từ hồ sơ ngoại tuyến thành công.
+- Giới hạn V2.0: an nguyên cục và vị trí đại/tiểu hạn, chưa có sao lưu niên, luận giải vận hạn hay Bát tự/thần số học. Chọn UTC+7, Tết âm, tháng nhuận cùng số tháng, ngày dân sự giờ Tý; không tự giả định giờ/giới tính. Kiểm thử công thức không xác nhận dự báo khoa học.
 - Giới hạn V1.2: chưa có push notification hoặc nhắc ngoài app; localStorage và JSON không mã hóa, dữ liệu có thể bị trình duyệt thu hồi, cần sao lưu định kỳ.
 - Theo dõi request thực tế trong các luồng trên: không có request đến origin bên ngoài; không có lỗi JavaScript.
 - Kiểm tra viewport desktop 1440 × 1000 và mobile 390 × 844 (mô phỏng): lịch ngày/tháng/năm không tràn ngang. Đã kiểm tra hình chụp giao diện desktop và mobile.
@@ -34,3 +36,7 @@ Từ 28/12/2026 đến 26/01/2027, mục xuất hành, loại Tam nương và Ng
 - Bảng cung phi/hướng: https://amlichvietnam.vn/kien-thuc/ngu-hanh/cung-menh
 - Tam hợp, lục hợp, lục xung: https://www.bat-tu.vn/blog/luc-hop-luc-xung-12-dia-chi
 - Nạp âm: https://tracuutuvi.com.vn/article/luc-thap-hoa-giap-la-gi
+
+## Nguồn đối chiếu bổ sung V2.0
+- lasotuvi 0.1.2 (MIT), doanguyen: https://github.com/doanguyen/lasotuvi ; https://pypi.org/project/lasotuvi/0.1.2/ . Giấy phép kèm trong libs/lasotuvi/LICENSE.
+- Bộ mẫu Python có thể tái tạo bằng tests/generate-tuvi-fixtures.py, xem README.
