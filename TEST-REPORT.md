@@ -1,4 +1,14 @@
-# Báo cáo kiểm thử V2.0.3 – Lịch ngày nền tranh
+# Báo cáo kiểm thử V2.0.4
+
+Ngày kiểm thử: 30/12/2026. Môi trường Windows, Node.js 24.24.0, Playwright 1.62.1 và Chrome 159 tại localhost dưới đường dẫn `/MyLich/`.
+
+- **54/54 nhóm lõi đạt.** Chạy đủ kiểm thử lịch, ngày tốt, sổ lịch, bản mệnh, Tử Vi và lời hay. Đối chiếu 200 câu duy nhất, vòng 18 tranh thường, đủ 36 tranh qua ngày thường và ngày lễ, 27 mục ngày lễ hiện có, ưu tiên tranh lễ âm khi trùng và xử lý ngày biên. Các bộ quy tắc nghiệp vụ và định dạng lưu trữ giữ nguyên.
+- **7/7 bộ giao diện đạt.** Kiểm tra tờ lịch ngày ở 320/393/1440 px, thu gọn và mở chi tiết, lối tắt, ngày lễ âm/dương, đổi ngày tự chọn câu, hai công tắc độc lập, giao diện tối và giải mã ngoại tuyến đủ bốn WebP. Bộ giao diện ở 320/390/430/768/1440 px xác nhận lịch năm 3 cột × 4 hàng, phóng to/thu nhỏ và cuộn ngang trong vùng lịch, với các thao tác mở tháng/ngày giữ được. Không ghi nhận lỗi JavaScript hoặc request ngoài origin trong các luồng đã theo dõi.
+- **2/2 đường nâng cấp đạt**, từ V2.0.3 và V2.0.2 lên V2.0.4, dùng các commit cũ trên cùng URL cục bộ. Kiểm tra dọn cache đúng phiên bản, giữ cache/key MyPDF giả lập, dữ liệu sổ lịch và hồ sơ, theme tối, tùy chọn lời hay/nền tranh đã lưu, tra ngày và lập lá số ngoại tuyến, cùng ảnh Giáng sinh ngoại tuyến sau cập nhật.
+- Đã xem ảnh chụp giao diện Tết, Giáng sinh và lịch năm ở viewport 393 px. Bốn tệp WebP có tổng dung lượng 1.133.374 byte, khoảng 1,08 MiB, và được tải sẵn khi service worker cài đặt thành công.
+- Chưa kiểm tra Safari, cài PWA và cập nhật trên iPhone 15 Pro thật. Lần kiểm thử này dùng bản clone cục bộ.
+
+## V2.0.3 – Lịch ngày nền tranh (lịch sử)
 Ngày kiểm thử: 28/12/2026.
 
 ## Kết quả V2.0.3

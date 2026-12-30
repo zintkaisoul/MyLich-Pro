@@ -1,4 +1,4 @@
-# MyLịch Pro – Zero Cost V2.0.3 (Lịch ngày nền tranh)
+# MyLịch Pro – Zero Cost V2.0.4
 Lịch vạn niên Việt Nam, một PWA độc lập với MyPDF Pro. Biết tuốt × ChatGPT.
 
 ## Chức năng
@@ -9,6 +9,13 @@ Lịch vạn niên Việt Nam, một PWA độc lập với MyPDF Pro. Biết tu
 - Ngày lễ Việt Nam (danh sách chọn lọc, không phải lịch nghỉ chính thức).
 - Sáng/tối/theo hệ thống, PWA, offline sau lần tải và kích hoạt service worker thành công.
 - Tất cả thư viện, biểu tượng, CSS, JavaScript nằm cùng dự án. Không backend, API, quảng cáo, analytics, tài khoản, CDN hoặc font tải mạng.
+
+## V2.0.4 – Tờ lịch minh họa và lịch năm thu phóng
+
+- Tờ lịch ngày ưu tiên số ngày dương lớn trên nền tranh chìm. Bên dưới là lời hay, thứ trong tuần, ngày lễ nếu có, ngày âm và Can Chi. Chạm **Xem chi tiết ngày** để mở lịch tháng nhỏ, sự kiện, giờ, hướng, việc nên làm và các thông tin khác. Hai lối tắt **Giờ hoàng đạo** và **Xuất hành** tự mở phần chi tiết rồi cuộn đến bảng tương ứng.
+- 200 câu được xáo trộn theo thứ tự cố định, rồi chọn theo ngày dương đang xem. Mỗi ngày kế tiếp dùng câu khác, và mở lại cùng một ngày sẽ thấy cùng câu. V2.0.4 bổ sung 40 câu dân gian, nâng tổng lên 120 câu dân gian và 80 lời vui. Hai công tắc **Nền tranh lịch ngày** và **Lời hay mỗi ngày** hoạt động độc lập.
+- 36 tranh đóng gói trong bốn tệp WebP. Ngày thường xoay vòng 18 phong cảnh. Các ngày lễ sẵn có trong MyLịch dùng minh họa theo chủ đề, với một số tranh dùng chung cho các dịp gần nhau. Khi một ngày có cả lễ âm và lễ dương, tranh ưu tiên lễ âm và tờ lịch ghi cả hai tên lễ. Khi ngoại tuyến, app dùng cùng bộ tranh đã tải sẵn.
+- Lịch năm luôn có **3 cột × 4 hàng**. Dùng **− / +** để chuyển giữa **100%, 150%, 200% và 300%**, rồi cuộn ngang trong vùng lịch khi phóng to. Chạm tiêu đề tháng để mở lịch tháng hoặc chạm một ngày để mở tờ lịch ngày.
 
 ## V2.0.3 – Đưa tranh vào tờ lịch ngày
 - Đưa 9 tranh minh họa có sẵn từ V2.0.2 vào **nền tờ lịch ngày lớn**, thay cho nền xanh mặc định, theo yêu cầu thay vị trí minh họa. Tranh chọn theo ngày đang xem, không kéo méo hình; có lớp chuyển màu sáng/tối bảo vệ độ tương phản. Ngày dương ở bên trái, phần tranh chính ở bên phải; ngày âm, tháng/năm âm lịch, hoàng/hắc đạo nằm trong dải bán trong suốt riêng. Điều hướng ngày và thông tin tiết khí, 12 thần/nạp âm giữ nguyên.
@@ -108,7 +115,14 @@ Bảng ưu tiên của 5 nhóm đầu kế thừa `GOOD_CONSTRUCTIONS_FOR_ACTIVI
 
 Tam nương áp dụng các ngày âm 3, 7, 13, 18, 22, 27; Nguyệt kỵ áp dụng ngày 5, 14, 23. Quy ước này áp dụng cả tháng nhuận. Một số tài liệu và trường phái có cách khác nhau. Tham khảo: *100 điều nên biết về phong tục Việt Nam*, phần "Những ngày tốt xấu": https://medialib.qlgd.edu.vn/Uploads/THU_VIEN/shn/2/2016/UserFiles/SachMoi.Net-100-dieu-nen-biet-ve-phong-tuc-viet-nam-f7dacc99-1b63-415b-8252-9f3cba99882c.pdf#page=140
 
-## Cập nhật từ V2.0.2 đang chạy
+## Cập nhật từ V2.0.3 đang chạy
+
+1. Xuất JSON sổ lịch và hồ sơ bản mệnh. Giữ nguyên địa chỉ GitHub Pages của ứng dụng.
+2. Dùng **V2.0.4 Update** để chép đè các tệp trong thư mục `MyLich` vào bản clone V2.0.3, hoặc dùng **V2.0.4 Full Source** để lấy đầy đủ mã nguồn. Nếu đã có bản clone vừa được sửa trực tiếp, các tệp cập nhật đã nằm đúng vị trí trong kho mã.
+3. Sau khi đưa mã mới lên GitHub Pages, mở app khi có mạng, tải lại và đợi trạng thái **Offline sẵn sàng**. Nếu bản PWA đang mở chưa hiển thị phiên bản mới, đóng hẳn rồi mở lại.
+4. Kiểm tra tờ lịch ngày có tranh đúng chủ đề, các mục mở khi chạm, lịch năm 3 × 4, dữ liệu sổ lịch/hồ sơ và mở lại ở chế độ máy bay.
+
+## Cập nhật V2.0.2 → V2.0.3 (lịch sử)
 1. Sao lưu bản V2.0.2 (tag hoặc tải ZIP GitHub), xuất JSON sổ lịch và hồ sơ bản mệnh.
 2. Dùng **V2.0.3 Update**; giải nén, ghép/chép đè nội dung bên trong thư mục MyLich vào thư mục dự án cũ. Các file thay đổi gồm ảnh WebP độ phân giải cao hơn, CSS/giao diện, service worker, tài liệu và kiểm thử. Giữ nguyên các file không có trong Update. Nếu đang dùng V2.0.1/cũ hơn chọn **V2.0.3 Full Source**.
 3. Upload đúng vị trí kể cả thư mục con, commit main, đợi GitHub Pages triển khai. Không upload file ZIP thay cho mã nguồn.
@@ -157,9 +171,9 @@ Tài liệu Apple: https://support.apple.com/en-my/guide/iphone/iphea86e5236/ios
 ```
 index.html                   App shell
 css/style.css                Giao diện gốc và bản in Tử Vi
-css/interface.css            Giao diện V2.0.1/V2.0.2, sáng/tối, mobile
-js/daily-note.js              160 câu nói, chọn theo ngày và lượt đổi
-assets/daily-notes.webp       9 minh họa nguyên bản, WebP offline
+css/interface.css            Giao diện màn hình, sáng/tối và mobile
+js/daily-note.js              200 câu, chọn theo ngày và tranh theo chủ đề
+assets/*.webp                 36 minh họa nguyên bản, WebP offline
 js/app.js                    UI & điều hướng & thiết lập
 js/lunar-engine.js            Adapter thuần JS (ngày, Can Chi, tiết khí, lịch tháng)
 js/departure.js              Quy tắc giờ xuất hành riêng
@@ -198,7 +212,7 @@ Mở rộng: thêm module riêng cho lưu niên, Bát tự, thần số học; s
 ```sh
 npm test
 ```
-54 nhóm kiểm thử (8 của V1.0, 9 của V1.1, 11 của V1.2, 12 của V1.3, 10 của V2.0 và 4 của V2.0.2) gồm mốc ngày 28/12/2026, mốc Tết và tháng nhuận, bảng lịch 10–11/2026, xử lý ngày sai, múi giờ, công thức Lục Nhâm, ngày lễ/lưới tháng, và kiểm tra đổi đi-về toàn bộ 146.097 ngày dương từ 1800 đến 2199; 8 nhóm công việc, ngày kiêng, lục xung, giới hạn 366 ngày, lọc/sắp xếp và phân loại không mâu thuẫn. V1.2 kiểm tra lịch lặp âm/dương, ngày thiếu, tháng nhuận, năm biên, tính đếm ngược, giới hạn dữ liệu, JSON, bộ nhớ lỗi và khôi phục. V1.3 kiểm tra Can Chi/nạp âm năm, mốc Tết, tháng nhuận, cung phi đủ năm âm 1799–2199, giờ địa chi đủ 1.440 phút, quan hệ 12 chi/ngũ hành, schema, nhập xuất và lưu bộ nhớ. V2.0 đối chiếu 136 lá số Python trong `tests/fixtures/lasotuvi-0.1.2.json` (điều chỉnh có chủ đích Thai/Dưỡng), 109 sao không trùng, 14 chính tinh, 12 cung, Cục, Tứ Hóa, vòng sao, đại/tiểu hạn, tam phương tứ chính, 150 trường hợp ngày/Cục, tháng nhuận, giờ Tý, năm biên, độ sáng, dữ liệu thiếu/sai và không sửa hồ sơ gốc. V2.0.2 kiểm tra đủ 160 câu duy nhất, tỉ lệ 80/80, 9 tranh, chu kỳ theo ngày, đổi câu, ngày biên và ngày sai.
+54 nhóm kiểm thử (8 của V1.0, 9 của V1.1, 11 của V1.2, 12 của V1.3, 10 của V2.0 và 4 của V2.0.2) gồm mốc ngày 28/12/2026, mốc Tết và tháng nhuận, bảng lịch 10–11/2026, xử lý ngày sai, múi giờ, công thức Lục Nhâm, ngày lễ/lưới tháng, và kiểm tra đổi đi-về toàn bộ 146.097 ngày dương từ 1800 đến 2199; 8 nhóm công việc, ngày kiêng, lục xung, giới hạn 366 ngày, lọc/sắp xếp và phân loại không mâu thuẫn. V1.2 kiểm tra lịch lặp âm/dương, ngày thiếu, tháng nhuận, năm biên, tính đếm ngược, giới hạn dữ liệu, JSON, bộ nhớ lỗi và khôi phục. V1.3 kiểm tra Can Chi/nạp âm năm, mốc Tết, tháng nhuận, cung phi đủ năm âm 1799–2199, giờ địa chi đủ 1.440 phút, quan hệ 12 chi/ngũ hành, schema, nhập xuất và lưu bộ nhớ. V2.0 đối chiếu 136 lá số Python trong `tests/fixtures/lasotuvi-0.1.2.json` (điều chỉnh có chủ đích Thai/Dưỡng), 109 sao không trùng, 14 chính tinh, 12 cung, Cục, Tứ Hóa, vòng sao, đại/tiểu hạn, tam phương tứ chính, 150 trường hợp ngày/Cục, tháng nhuận, giờ Tý, năm biên, độ sáng, dữ liệu thiếu/sai và không sửa hồ sơ gốc. V2.0.4 kiểm tra 200 câu duy nhất, 18 tranh thường, tranh theo chủ đề của 27 mục ngày lễ, thứ tự ưu tiên khi trùng lễ, ngày biên và ngày sai.
 
 Tùy chọn tái tạo fixtures (chỉ phát triển, cần Python và Internet để tải nguồn đúng phiên bản):
 ```sh
@@ -214,17 +228,20 @@ npm install --no-save playwright
 npx playwright install chromium
 npm run test:ui
 ```
-Có thể đặt BASE_URL và CHROMIUM_PATH để dùng server và Chromium khác. Suite interface-browser.test.cjs kiểm tra 320/390/430/768/1440 px, điều hướng, thao tác nhanh, độ rộng vùng chạm thanh tab, bản mệnh/Tử Vi, dark mode và CSS offline. daily-note-browser.test.cjs kiểm tra 320/390/1440 px, đủ 160 câu và 9 ảnh, nền tranh đúng vị trí không méo, tắt/bật nền và lời hay độc lập, đổi theo ngày, đổi tay, decode ảnh offline và bố cục không tràn. App khi triển khai Pages **không** cần các công cụ kiểm thử này, không tải node_modules lên.
+Có thể đặt `BASE_URL` và `CHROMIUM_PATH` để dùng máy chủ và Chromium khác. Bộ giao diện kiểm tra 320/390/430/768/1440 px, mở chi tiết bằng lối tắt và lưới năm 3 × 4 có thu phóng. Bộ tờ lịch kiểm tra 320/393/1440 px, câu tự chọn theo ngày, tranh lễ âm/dương, hiển thị sáng/tối, tùy chọn độc lập và giải mã đủ bốn WebP khi ngoại tuyến. Các công cụ kiểm thử dùng trong phát triển. GitHub Pages chỉ cần mã tĩnh của ứng dụng.
 
-### Kiểm tra nâng cấp cache V2.0.2 → V2.0.3 tùy chọn
-Giải nén nguồn V2.0.2 ở thư mục riêng, đã cài Playwright. Trên PowerShell:
+### Kiểm tra nâng cấp cache lên V2.0.4
+
+Giải nén nguồn V2.0.3 ở thư mục riêng, đã cài Playwright. Trên PowerShell:
+
 ```powershell
-$env:V202_PATH = "C:\duong-dan\MyLich-V2.0.2"
+$env:V203_PATH = "C:\duong-dan\MyLich-V2.0.3"
 npm run test:upgrade
 ```
-Trên Linux/macOS: `V202_PATH=/path/to/MyLich-V2.0.2 npm run test:upgrade`. Có thể dùng V201_PATH/V20_PATH/V13_PATH với các nguồn cũ tương ứng. Test nạp bản cũ, chuyển nguồn sang V2.0.3, kiểm tra worker/cache, dữ liệu, chế độ tối, tùy chọn câu nói cũ, lá số và nền tranh mới offline.
 
-### Nâng cấp V2.0.3 → phiên bản sau
+Trên Linux/macOS dùng `V203_PATH=/path/to/MyLich-V2.0.3 npm run test:upgrade`. Có thể dùng `V202_PATH`, `V201_PATH`, `V20_PATH` hoặc `V13_PATH` khi đối chiếu các bản cũ tương ứng. Test đổi nguồn sang V2.0.4 tại cùng một URL, kiểm tra dữ liệu cá nhân, cài đặt hiển thị, cache, tranh theo ngày lễ và lá số dùng ngoại tuyến.
+
+### Nâng cấp V2.0.4 → phiên bản sau
 - Sao lưu mã nguồn cũ. Sửa module tương ứng. Chạy test rồi cập nhật VERSION trong sw.js và version trong package.json.
 - Nếu thêm file được import khi offline, thêm vào ASSETS trong sw.js. Commit và kiểm tra lại Pages.
 - Service worker cài cache mới trước khi kích hoạt; chỉ xóa cache cũ đúng scope MyLịch.

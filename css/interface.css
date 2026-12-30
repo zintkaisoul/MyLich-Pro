@@ -300,11 +300,6 @@
  .selected-preview .big{font-size:28px}
  .selected-preview .detail-cell{padding:9px 11px}
  .selected-preview{gap:9px}
- .year-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
- .year-grid .panel{padding:11px}
- .year-grid .day-cell{min-height:44px}
- .year-grid .day-cell .dayn{font-size:14px}
- .year-grid .day-cell .lunarn{font-size:10px}
  .year-controls{position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);padding:8px 0;z-index:3;margin-bottom:8px}
  .more-layout{gap:18px}
  .more-group h2{font-size:14px;font-weight:700;margin:0 0 9px}
@@ -360,9 +355,6 @@
  .footer{margin:19px 0 0;text-align:center;font-size:11px}
 }
 @media screen and (max-width:520px){
- .year-grid{grid-template-columns:1fr}
- .year-grid .panel{padding:13px}
- .year-grid .day-cell{min-height:46px}
 }
 @media screen and (max-width:375px){
  .main{padding-left:max(9px,env(safe-area-inset-left,0px));padding-right:max(9px,env(safe-area-inset-right,0px))}
@@ -435,35 +427,6 @@
  .selected-preview .section-icon{gap:5px}
 }
 
-/* V2.0.2 — compact, local illustrated calendar note. Artwork is one offline WebP sheet. */
-.daily-note{
- display:grid;grid-template-columns:96px minmax(0,1fr);gap:12px;align-items:center;
- padding:10px 13px 10px 10px;background:var(--panel);border:1px solid var(--line);
- border-radius:17px;box-shadow:var(--shadow);min-width:0
-}
-.daily-art{background-image:url('../assets/daily-notes.webp');background-size:300% 300%;background-repeat:no-repeat;background-color:var(--secondary)}
-.daily-note-art{aspect-ratio:1;border-radius:12px;min-width:0}
-.daily-art[data-art="0"]{background-position:0% 0%}
-.daily-art[data-art="1"]{background-position:50% 0%}
-.daily-art[data-art="2"]{background-position:100% 0%}
-.daily-art[data-art="3"]{background-position:0% 50%}
-.daily-art[data-art="4"]{background-position:50% 50%}
-.daily-art[data-art="5"]{background-position:100% 50%}
-.daily-art[data-art="6"]{background-position:0% 100%}
-.daily-art[data-art="7"]{background-position:50% 100%}
-.daily-art[data-art="8"]{background-position:100% 100%}
-.daily-note-content{min-width:0}
-.daily-note-head{display:flex;align-items:center;justify-content:space-between;gap:4px;margin:-3px 0 1px}
-.daily-note-head h2{color:var(--brand-ink);font-size:12px;font-weight:730;letter-spacing:0;line-height:1.3}
-.daily-note-next{
- display:inline-flex;align-items:center;justify-content:center;gap:4px;color:var(--brand-ink);
- min-width:44px;min-height:44px;flex:none;padding:5px 7px;border-radius:10px;font-size:11px;font-weight:650
-}
-.daily-note-next:hover,.daily-note-next:focus-visible{background:var(--brand-soft)}
-.daily-note-next:active{background:var(--brand-soft);transform:scale(.97)}
-.daily-note-next .svg-icon{width:16px;height:16px}
-.daily-note-text{margin:0;color:var(--text);font-size:15px;font-weight:600;line-height:1.42;overflow-wrap:anywhere;letter-spacing:-.012em}
-.daily-note-source{margin-top:4px;color:var(--muted);font-size:11px;font-weight:500}
 .daily-note-setting{margin:0;cursor:pointer;min-height:62px}
 .daily-note-setting>span{flex:1;min-width:0;display:grid}
 .daily-note-setting .note{display:block;margin-top:3px;font-weight:400}
@@ -479,106 +442,94 @@
 }
 :is(#daily-note-toggle,#hero-art-toggle):checked{background:var(--brand);border-color:var(--brand)}
 :is(#daily-note-toggle,#hero-art-toggle):checked:before{background:var(--panel);transform:translateX(20px)}
-@media screen and (max-width:800px){
- .day-layout .daily-note{order:2}
- .daily-note{grid-template-columns:85px minmax(0,1fr);gap:10px;padding:8px 10px 8px 8px;border-radius:16px}
- .daily-note-head{margin:-4px 0 0}
- .daily-note-text{font-size:14px}
-}
-@media screen and (max-width:375px){
- .daily-note{grid-template-columns:72px minmax(0,1fr);gap:8px;padding:7px 8px 7px 7px}
- .daily-note-art{border-radius:10px}
- .daily-note-text{font-size:13.5px}
-}
 @media(prefers-reduced-motion:reduce){
- .daily-note-next,:is(#daily-note-toggle,#hero-art-toggle),:is(#daily-note-toggle,#hero-art-toggle):before{transition:none}
+ :is(#daily-note-toggle,#hero-art-toggle),:is(#daily-note-toggle,#hero-art-toggle):before{transition:none}
 }
 
-/* V2.0.3 — illustrated calendar leaf, original nine local paintings.
-   The artwork occupies the big calendar card rather than duplicating a thumbnail.
-   Date controls and all calendar facts remain real text over high-contrast surfaces. */
 @media screen{
- .day-hero.illustrated-hero{
-  position:relative;isolation:isolate;overflow:hidden;
-  background:#fbf5e4;color:#203e33;
-  --hero-ink:#203e33;--hero-muted:#395748;--hero-panel:rgba(255,252,240,.94);--hero-line:rgba(86,111,85,.24);
-  --hero-lunar:#963e32;--hero-badge-bg:#e3eddc;--hero-badge-ink:#28533c;
-  --hero-fade:linear-gradient(90deg,#faf5e6 0%,rgba(250,245,230,.96) 25%,rgba(250,245,230,.82) 39%,rgba(250,245,230,.27) 61%,rgba(250,245,230,.03) 84%);
-  padding:14px 20px 13px;
+ .day-page{display:grid;gap:12px}
+ .calendar-leaf,.day-page>.day-shortcuts,.day-disclosure>summary{width:min(100%,620px);margin-inline:auto}
+ .day-hero.calendar-leaf{
+  --leaf-paper:#fff9e9;--leaf-ink:#19462e;--leaf-muted:#4d5b42;
+  --leaf-line:#cebf95;--leaf-wash:rgba(255,249,233,.26);--leaf-outline:#fffaf0;
+  color:var(--leaf-ink);background:var(--leaf-paper);border:1px solid var(--leaf-line);
+  border-radius:18px;padding:0;min-height:0;box-shadow:0 10px 32px #29372616
  }
- [data-theme="dark"] .day-hero.illustrated-hero{
-  background:#20382e;color:#f6f4e7;
-  --hero-ink:#f6f4e7;--hero-muted:#deeadb;--hero-panel:rgba(28,46,37,.94);--hero-line:rgba(211,236,210,.25);
-  --hero-lunar:#f3b7a0;--hero-badge-bg:#3e5843;--hero-badge-ink:#d4efc9;
-  --hero-fade:linear-gradient(90deg,#1c362b 0%,rgba(28,54,43,.96) 24%,rgba(28,54,43,.82) 39%,rgba(28,54,43,.28) 61%,rgba(28,54,43,.04) 84%);
+ [data-theme="dark"] .day-hero.calendar-leaf{
+  --leaf-paper:#1f3229;--leaf-ink:#d3edca;--leaf-muted:#d0dcc7;
+  --leaf-line:#597057;--leaf-wash:rgba(31,50,41,.18);--leaf-outline:#192e24
  }
- .illustrated-hero:before,.illustrated-hero:after{display:none}
- .hero-art-wrap{position:absolute;inset:0;overflow:hidden;z-index:0;pointer-events:none}
+ .calendar-leaf:before,.calendar-leaf:after{display:none}
+ .calendar-leaf .hero-controls{padding:6px 14px;background:#782d29;color:#fff5d8;border-bottom:3px double #f0ce83}
+ .calendar-leaf .hero-controls .btn{font-family:Georgia,serif;font-size:clamp(16px,4vw,23px);padding-inline:10px;color:inherit}
+ .calendar-leaf .hero-controls .icon-btn{color:inherit}
+ .leaf-solar{position:relative;isolation:isolate;display:grid;place-items:center;min-height:clamp(200px,60vw,300px)}
+ .hero-art-wrap{position:absolute;inset:0;overflow:hidden;z-index:-1;pointer-events:none}
+ .hero-art-wrap::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,var(--leaf-wash),transparent 24%,var(--leaf-wash) 62%,var(--leaf-paper) 100%)}
  .hero-art{
-  position:absolute;left:63%;top:45%;transform:translate(-50%,-50%);
-  width:max(100%,345px);aspect-ratio:1/1;min-width:0;border-radius:0
+  position:absolute;left:50%;top:46%;width:100%;aspect-ratio:1;transform:translate(-50%,-50%);
+  background-size:300% 300%;background-repeat:no-repeat;background-position:var(--art-x) var(--art-y);
+  opacity:.66
  }
- .hero-art-wrap:after{content:"";position:absolute;inset:0;background:var(--hero-fade)}
- [data-theme="dark"] .hero-art{opacity:.88}
- .illustrated-hero .hero-controls,.illustrated-hero .hero-main,.illustrated-hero .hero-foot{position:relative;z-index:1}
- .illustrated-hero .hero-controls button{
-  background:var(--hero-panel);color:var(--hero-ink);border:1px solid var(--hero-line);
-  box-shadow:0 1px 8px #13231a10
+ [data-theme="dark"] .hero-art{opacity:.39}
+ .hero-art[data-sheet="original"]{background-image:url('../assets/daily-notes.webp')}
+ .hero-art[data-sheet="scenes"]{background-image:url('../assets/calendar-scenes.webp')}
+ .hero-art[data-sheet="festivals"]{background-image:url('../assets/calendar-festivals.webp')}
+ .hero-art[data-sheet="traditions"]{background-image:url('../assets/calendar-traditions.webp')}
+ .calendar-leaf .solar-num{
+  color:var(--leaf-ink);font-size:clamp(154px,50vw,236px);font-weight:850;
+  line-height:1.05;letter-spacing:-.065em;margin:0;padding-inline-end:.065em;
+  -webkit-text-stroke:2px var(--leaf-outline);text-shadow:0 4px 7px var(--leaf-outline),0 0 22px var(--leaf-outline)
  }
- .illustrated-hero .hero-controls button:hover{background:var(--panel);color:var(--text)}
- .illustrated-hero .hero-main{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;padding:11px 0 8px;align-items:end}
- .illustrated-hero .solar-hero{grid-column:1;grid-row:1;min-height:138px;padding-left:5px;display:flex;flex-direction:column;justify-content:center}
- .illustrated-hero .solar-label,.illustrated-hero .solar-month{color:var(--hero-muted)}
- .illustrated-hero .solar-num,.illustrated-hero .weekday{color:var(--hero-ink)}
- .illustrated-hero .solar-num{font-size:clamp(78px,8vw,105px);line-height:.98;letter-spacing:-.075em}
- .illustrated-hero .weekday{margin-top:4px}
- .illustrated-hero .lunar-hero{
-  grid-column:1/-1;grid-row:2;display:grid;
-  grid-template-columns:minmax(0,1fr) minmax(0,1.12fr) auto;
-  grid-template-rows:auto auto;align-items:center;align-content:center;gap:2px 11px;
-  background:var(--hero-panel);color:var(--hero-ink);border:1px solid var(--hero-line);
-  border-radius:14px;padding:10px 12px;
+ .calendar-leaf .daily-note{
+  margin:0 auto;padding:5px 18px 12px;max-width:48ch;color:var(--leaf-ink);text-align:center;
+  font-family:Georgia,"Times New Roman",serif;font-weight:600;font-size:clamp(15px,4vw,19px);line-height:1.37;overflow-wrap:anywhere
  }
- .illustrated-hero .lunar-tag{grid-column:1;grid-row:1;color:var(--hero-muted)}
- .illustrated-hero .lunar-tag .svg-icon{stroke:var(--hero-muted)}
- .illustrated-hero .lunar-num{grid-column:1;grid-row:2;color:var(--hero-lunar);margin:0;font-size:clamp(29px,3.5vw,43px);line-height:1.05}
- .illustrated-hero .lunar-text{grid-column:2;grid-row:1/3;color:var(--hero-muted);margin:0;font-size:13px;line-height:1.38}
- .illustrated-hero .hero-badge{grid-column:3;grid-row:1/3;align-self:center;justify-self:end;margin:0;font-size:11px;background:var(--hero-badge-bg);color:var(--hero-badge-ink);white-space:nowrap}
- .illustrated-hero .hero-badge.inauspicious{background:#f4e1d5;color:#894533}
- [data-theme="dark"] .illustrated-hero .hero-badge.inauspicious{background:#624139;color:#f6c1ac}
- .illustrated-hero .hero-foot{background:var(--hero-panel);color:var(--hero-muted);border:1px solid var(--hero-line);border-radius:10px;padding:7px 10px;align-items:center}
- .illustrated-hero .hero-foot>span:last-child{color:var(--hero-ink)}
- .daily-note.note-with-hero-art{display:block;padding:8px 12px}
- .note-with-hero-art .daily-note-content{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto auto;gap:3px 8px;align-items:start}
- .note-with-hero-art .daily-note-head{display:contents}
- .note-with-hero-art .daily-note-head h2{grid-column:1;grid-row:1}
- .note-with-hero-art .daily-note-next{grid-column:2;grid-row:1/3;align-self:center}
- .note-with-hero-art .daily-note-content>div[aria-live]{grid-column:1;grid-row:2;min-width:0}
-}
-@media screen and (max-width:1050px){
- .illustrated-hero .lunar-hero{grid-template-columns:minmax(0,.88fr) minmax(0,1.12fr);grid-template-rows:auto auto auto;gap:2px 10px}
- .illustrated-hero .lunar-num{grid-row:2/4;font-size:36px}
- .illustrated-hero .lunar-text{grid-column:2;grid-row:1/3;font-size:12px}
- .illustrated-hero .hero-badge{grid-column:2;grid-row:3;justify-self:start;align-self:start;margin-top:2px}
+ .calendar-leaf .daily-note footer{font:500 11px/1.4 system-ui,sans-serif;color:var(--leaf-muted);margin-top:3px}
+ .leaf-weekday{
+  margin:0 14px;padding:4px 5px;border-block:3px double var(--leaf-line);text-align:center;
+  font:bold clamp(21px,6vw,34px)/1.25 Georgia,"Times New Roman",serif;text-transform:uppercase
+ }
+ .leaf-holiday{
+  color:var(--leaf-ink);font-weight:700;text-align:center;font-size:14px;padding:7px 12px 0
+ }
+ .leaf-lunar{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;padding:9px 16px 10px;align-items:center;text-align:center}
+ .leaf-lunar .lunar-tag,.leaf-lunar p{color:var(--leaf-muted);font-size:12px}
+ .leaf-lunar .lunar-num{color:var(--leaf-ink);font-size:clamp(36px,11vw,63px);line-height:1.05;margin:0}
+ .leaf-canchi{border-left:1px solid var(--leaf-line);padding-inline-start:10px;text-align:left}
+ .leaf-canchi strong{color:var(--leaf-ink)}
+ .calendar-leaf .hero-foot{
+  border-top:1px solid var(--leaf-line);padding:7px 13px;color:var(--leaf-muted);
+  align-items:center;gap:4px;flex-wrap:wrap
+ }
+ .calendar-leaf .hero-badge{margin:0;padding:3px 8px;white-space:nowrap}
+ .calendar-leaf .hero-badge.auspicious{background:var(--green-bg);color:var(--green)}
+ .calendar-leaf .hero-badge.inauspicious{background:var(--bad-bg);color:var(--bad)}
+ .day-disclosure>summary{
+  cursor:pointer;border:1px solid var(--line);border-radius:14px;background:var(--panel);
+  font-weight:700;padding:12px 15px;min-height:46px
+ }
+ .day-disclosure>summary:hover{background:var(--brand-soft)}
+ .day-disclosure>summary:focus-visible,.year-viewport:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+ .day-detail-grid{margin-top:12px}
+ .day-detail-grid section{scroll-margin-top:12px}
+ .year-zoom{display:flex;justify-content:center;align-items:center;gap:8px;margin-bottom:12px}
+ .year-zoom output{min-width:5ch;text-align:center;font-variant-numeric:tabular-nums}
+ .year-zoom .icon-btn{font-size:21px}
+ .year-viewport{min-width:0;overflow-x:auto;overscroll-behavior-x:contain}
+ .year-viewport .year-grid{width:var(--year-scale);grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(3px,1vw,12px)}
+ .year-viewport .year-month{padding:clamp(2px,1vw,10px);container-type:inline-size;border-radius:10px;box-shadow:none}
+ .year-month>.btn{min-height:28px;padding:2px;font-size:clamp(10px,11cqw,17px)}
+ .year-month .calendar-grid{gap:0;grid-template-rows:auto repeat(6,minmax(clamp(13px,13cqw,42px),auto))}
+ .year-month .weekday-cell{font-size:clamp(7px,8.5cqw,12px);padding:0}
+ .year-viewport .year-month .day-cell{min-height:0;padding:0;line-height:1;gap:1px;border-radius:4px}
+ .year-viewport .year-month .dayn{font-size:clamp(8px,9.5cqw,16px)}
+ .year-viewport .year-month .lunarn{font-size:clamp(6px,7cqw,12px);margin:0}
+ .year-month .day-cell:focus-visible{outline-offset:0}
 }
 @media screen and (max-width:800px){
- .day-hero.illustrated-hero{padding:10px 12px 11px}
- .hero-art{left:62%;top:43%;width:max(100%,345px)}
- .illustrated-hero .hero-main{gap:9px;padding:10px 0 8px}
- .illustrated-hero .solar-hero{min-height:128px;padding-left:5px}
- .illustrated-hero .solar-num{font-size:78px;line-height:1}
- .illustrated-hero .lunar-hero{padding:9px 11px;border-radius:13px;gap:2px 9px}
- .illustrated-hero .lunar-num{font-size:37px}
- .illustrated-hero .solar-label,.illustrated-hero .lunar-tag{font-size:12px}
- .illustrated-hero .hero-foot{padding:6px 9px;font-size:11px}
- .daily-note.note-with-hero-art{padding:9px 11px}
-}
-@media screen and (max-width:375px){
- .day-hero.illustrated-hero{padding:9px 10px 10px}
- .illustrated-hero .solar-hero{min-height:116px}
- .illustrated-hero .solar-num{font-size:72px}
- .illustrated-hero .lunar-hero{padding:8px 9px}
- .illustrated-hero .lunar-num{font-size:32px}
- .illustrated-hero .lunar-text{font-size:11.5px}
- .illustrated-hero .hero-badge{font-size:10px}
+ .day-page{gap:9px}
+ .day-page .leaf-solar{min-height:clamp(177px,54vw,255px)}
+ .day-page .solar-num{font-size:clamp(148px,47vw,220px)}
+ .day-page .day-shortcuts button{min-height:51px}
 }

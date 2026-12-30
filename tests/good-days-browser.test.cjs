@@ -28,7 +28,7 @@ const launch=()=>chromium.launch({...(process.env.CHROMIUM_PATH?{executablePath:
  await p.locator('[data-good-preset="month"]').click();assert.equal(await p.locator('#good-start').inputValue(),'2026-12-01');assert.equal(await p.locator('#good-end').inputValue(),'2026-12-31');
  console.log('PASS V1.1 age, weekend, activity, validation and preset controls');
  await p.locator('#theme-toggle').click();assert.equal(await p.locator('html').getAttribute('data-theme'),'dark');await p.locator('.good-submit').click();if(process.env.PREVIEW_DIR)await p.screenshot({path:process.env.PREVIEW_DIR+'/good-dark.png'});
- const cacheKeys=await p.evaluate(()=>caches.keys());assert.ok(cacheKeys.some(k=>k.endsWith('2.0.3')));
+ const cacheKeys=await p.evaluate(()=>caches.keys());assert.ok(cacheKeys.some(k=>k.endsWith('2.0.4')));
  await ctx.setOffline(true);await p.reload();await p.locator('#good-form').waitFor();await p.locator('#good-start').fill('2026-12-28');await p.locator('#good-end').fill('2027-01-26');await p.locator('.good-submit').click();assert.equal(await p.locator('[data-good-filter=preferred] strong').textContent(),'4');assert.equal(await p.locator('html').getAttribute('data-theme'),'dark');
  assert.deepEqual(errors,[]);assert.deepEqual(external,[]);console.log('PASS V1.1 dark mode, offline reload + actual search, no external requests or JS errors');await ctx.close();
  for(const w of [320,390]){
@@ -40,7 +40,7 @@ const launch=()=>chromium.launch({...(process.env.CHROMIUM_PATH?{executablePath:
   assert.equal(await mp.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
   if(process.env.PREVIEW_DIR&&w===390)await mp.screenshot({path:process.env.PREVIEW_DIR+'/good-mobile-result.png'});
   await mp.locator('[data-good-result="2026-12-28"] .good-open').click();await mp.locator('.day-hero').waitFor();assert.equal(await mp.locator('.solar-num').textContent(),'28');
-  await mp.locator('[data-action=good-from-day]').click();await mp.locator('#good-form').waitFor();assert.equal(await mp.locator('#good-start').inputValue(),'2026-12-28');
+  await mp.locator('.day-disclosure summary').click();await mp.locator('[data-action=good-from-day]').click();await mp.locator('#good-form').waitFor();assert.equal(await mp.locator('#good-start').inputValue(),'2026-12-28');
   await mob.close();
  }
  console.log('PASS V1.1 mobile 320/390px, navigation, search & deep link (no horizontal overflow)');

@@ -82,7 +82,47 @@ const folk = [
  'Phòng bệnh hơn chữa bệnh.',
  'Đi hỏi già, về nhà hỏi trẻ.',
  'Nhất canh trì, nhị canh viên, tam canh điền.',
- 'Mưa dầm thấm lâu.'
+ 'Mưa dầm thấm lâu.',
+ 'Một miếng khi đói bằng một gói khi no.',
+ 'Chị ngã em nâng.',
+ 'Môi hở răng lạnh.',
+ 'Đùm bọc nhau như lá bọc nem.',
+ 'Xa mặt cách lòng.',
+ 'Cây ngay không sợ chết đứng.',
+ 'Đói bụng chớ ăn quàng.',
+ 'Ăn chắc mặc bền.',
+ 'Ăn vóc học hay.',
+ 'Nhai kỹ no lâu, cày sâu tốt lúa.',
+ 'Nhặt được của rơi, trả người đánh mất.',
+ 'Gieo gió gặt bão.',
+ 'Ở bầu thì tròn, ở ống thì dài.',
+ 'Có đi có lại mới toại lòng nhau.',
+ 'Một nghề cho chín còn hơn chín nghề.',
+ 'Dục tốc bất đạt.',
+ 'Nước chảy đá mòn.',
+ 'Nước đến chân mới nhảy.',
+ 'Chớ thấy hoa nở mà ngỡ xuân về.',
+ 'Sai một ly, đi một dặm.',
+ 'Một lần bất tín, vạn lần bất tin.',
+ 'Nói trước bước không qua.',
+ 'Lời thật mất lòng.',
+ 'Biết thì thưa thốt, không biết thì dựa cột mà nghe.',
+ 'Học một biết mười.',
+ 'Dao có mài mới sắc, người có học mới khôn.',
+ 'Tiên học lễ, hậu học văn.',
+ 'Trẻ trồng na, già trồng chuối.',
+ 'Tay làm hơn hàm nói.',
+ 'Vạn sự khởi đầu nan.',
+ 'Có bột mới gột nên hồ.',
+ 'Có cây mới có dây leo.',
+ 'Được voi đòi tiên.',
+ 'Thả con săn sắt, bắt con cá rô.',
+ 'Trâu chậm uống nước đục.',
+ 'Chớ thấy người ăn khoai mà vác mai đi đào.',
+ 'Mất bò mới lo làm chuồng.',
+ 'Vắng chủ nhà, gà vọc niêu tôm.',
+ 'Đèn nhà ai nhà nấy rạng.',
+ 'Một giọt máu đào hơn ao nước lã.'
 ];
 const cheerful = [
  'Việc hôm nay làm được một chút, ngày mai đỡ được một chút.',
@@ -172,8 +212,22 @@ const entries=Object.freeze([
  ...cheerful.map((text,i)=>Object.freeze({id:'fun-'+i,text,source:'MyLịch · Lời vui'}))
 ]);
 export const QUOTE_COUNT=entries.length;
-export const ART_COUNT=9;
-// Fixed, version-stable Fisher–Yates permutation. No repeating messages in a 160-day cycle.
+const DAILY_ART_COUNT=18;
+const ART_SHEETS=['original','scenes','festivals','traditions'];
+const HOLIDAY_ART=new Map([
+ ['Tết Nguyên đán',18],['Mùng 2 Tết',18],['Mùng 3 Tết',18],
+ ['Quốc tế Phụ nữ',19],['Ngày Phụ nữ Việt Nam',19],
+ ['Ngày thành lập Đoàn',20],['Quốc tế Thiếu nhi',20],
+ ['Giỗ Tổ Hùng Vương',21],
+ ['Ngày thành lập Đảng',22],['Ngày Giải phóng miền Nam',22],
+ ['Quốc khánh',22],['Ngày thành lập QĐND Việt Nam',22],
+ ['Quốc tế Lao động',23],['Ngày sinh Chủ tịch Hồ Chí Minh',24],
+ ['Ngày Thương binh – Liệt sĩ',25],['Ngày Nhà giáo Việt Nam',26],
+ ['Tết Dương lịch',27],['Valentine',28],['Đêm Giáng sinh',29],['Giáng sinh',29],
+ ['Tết Nguyên tiêu',30],['Lễ Phật đản',31],['Tết Đoan ngọ',32],
+ ['Lễ Vu Lan',33],['Tết Trung thu',34],['Tết Trùng cửu',10],['Ông Công ông Táo',35]
+]);
+// Shuffle the local quote deck once. Index by date so it stays fixed on reload.
 // Civil date is interpreted in UTC solely for the integer date key, independent of device timezone.
 const order=entries.map((_,i)=>i);
 let state=0x6d2b79f5;
@@ -184,12 +238,12 @@ for(let i=order.length-1;i>0;i--){
 }
 Object.freeze(order);
 const mod=(n,d)=>(n%d+d)%d;
-export function dailyNote(date,offset=0){
+export function dailyNote(date,events=[]){
  if(!validDate(date))throw new Error('Ngày xem không hợp lệ.');
- if(!Number.isInteger(offset))throw new Error('Lượt xem không hợp lệ.');
  const day=Math.floor(Date.parse(date+'T00:00:00Z')/86400000);
- const step=mod(offset,QUOTE_COUNT);
- const item=entries[order[mod(day+step*37,QUOTE_COUNT)]];
- const art=mod(day*5+step*2,ART_COUNT);
- return Object.freeze({...item,art});
+ const item=entries[order[mod(day,QUOTE_COUNT)]];
+ const holiday=events.find(event=>event.kind==='Âm lịch')??events[0];
+ const art=HOLIDAY_ART.get(holiday?.name)??mod(day*5,DAILY_ART_COUNT);
+ const tile=art%9;
+ return Object.freeze({...item,art,sheet:ART_SHEETS[Math.floor(art/9)],x:tile%3*50,y:Math.floor(tile/3)*50});
 }

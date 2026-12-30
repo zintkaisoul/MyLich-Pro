@@ -7,7 +7,7 @@ const launch=()=>chromium.launch({...(process.env.CHROMIUM_PATH?{executablePath:
  const p=await ctx.newPage(),errors=[],external=[];p.on('pageerror',e=>errors.push(e.message));p.on('request',r=>{if(!r.url().startsWith(new URL(BASE).origin+'/')&&!r.url().startsWith('blob:'))external.push(r.url())});
  await p.goto(BASE);await p.locator('.day-hero').waitFor();await p.waitForFunction(()=>document.querySelector('#offline-status').textContent==='Offline sẵn sàng');
  await p.locator('.hero-controls [data-action=pick-date]').click();await p.locator('#jump-date').fill('2026-12-28');await p.locator('#date-form button[type=submit]').click();
- await p.locator('.personal-day-panel [data-personal-new]').click();await p.locator('#personal-dialog').waitFor({state:'visible'});
+ await p.locator('.day-disclosure summary').click();await p.locator('.personal-day-panel [data-personal-new]').click();await p.locator('#personal-dialog').waitFor({state:'visible'});
  assert.equal(await p.locator('#event-solar').inputValue(),'2026-12-28');await p.locator('#event-title').fill('Hẹn kiểm tra mạng');await p.locator('#event-type').selectOption('appointment');await p.locator('#event-note').fill('Ghi chú riêng <img src=x onerror=alert(1)>');await p.locator('#personal-form button[type=submit]').click();await p.locator('#personal-dialog').waitFor({state:'hidden'});
  assert.match(await p.locator('.personal-day-panel').textContent(),/Hẹn kiểm tra mạng/);assert.equal(await p.locator('.day-mini-month [data-date="2026-12-28"] .personal-marker').count(),1);
  await p.locator('#side-nav [data-nav=personal]').click();await p.locator('.personal-list-panel').waitFor();
@@ -21,7 +21,7 @@ const launch=()=>chromium.launch({...(process.env.CHROMIUM_PATH?{executablePath:
  await p.locator('#personal-search').fill('Giỗ');assert.equal(await p.locator('.personal-card').count(),1);await p.locator('#personal-search').fill('');await p.locator('#personal-category').selectOption('appointment');assert.equal(await p.locator('.personal-card').count(),1);await p.locator('#personal-category').selectOption('all');
  await p.locator('#side-nav [data-nav=month]').click();await p.locator('.month-large').waitFor();assert.equal(await p.locator('.month-large [data-date="2026-12-28"] .personal-marker').count(),1);
  await p.locator('.month-large [data-action=pick-date]').click();await p.locator('#jump-date').fill('2027-02-06');await p.locator('#date-form button[type=submit]').click();assert.equal(await p.locator('.month-large [data-date="2027-02-06"] .personal-marker').count(),1);assert.match(await p.locator('.personal-month-panel').textContent(),/Giỗ ông nội/);
- await p.locator('.month-large [data-date="2027-02-06"]').click();await p.locator('[data-action=go-day]').click();await p.locator('.day-hero').waitFor();assert.match(await p.locator('.personal-day-panel').textContent(),/Giỗ ông nội/);
+ await p.locator('.month-large [data-date="2027-02-06"]').click();await p.locator('[data-action=go-day]').click();await p.locator('.day-hero').waitFor();await p.locator('.day-disclosure summary').click();assert.match(await p.locator('.personal-day-panel').innerText(),/Giỗ ông nội/);
  console.log('PASS V1.2 create solar/lunar yearly, calendar markers day/month, search, filter, XSS-safe note');
  await p.locator('#side-nav [data-nav=personal]').click();await p.locator('.personal-list-panel').waitFor();
  const [dl]=await Promise.all([p.waitForEvent('download'),p.locator('[data-personal-export]').click()]);
